@@ -4,91 +4,116 @@
 \chapter{Results}
 \label{ch:results}
 
+This chapter reports what the experiments actually produced. It opens with the three-way comparison of how well each method satisfies the governing equation, then tests the predicted finite-difference error floor against the measured one. It presents the Crank--Nicolson reference solutions used as ground truth, examines the accuracy of the predicted fields against that reference across all four test cases, and closes with the behaviour of the two-stage optimiser. Where the data invite a cautionary reading --- and in one important respect they do --- this is stated plainly rather than smoothed over.
+
 \section{Overview}
 \label{sec:results_overview}
 
-This chapter presents the experimental results for all three PINN variants across four test cases. All experiments were conducted on [hardware description] with Python 3.10 and PyTorch [version].
+All three methods were trained under the identical configuration of Chapter~\ref{ch:methodology}: the same network, the same collocation budget, and the same first-stage Adam schedule, with the Enhanced Adaptive PINN additionally running its adaptive resampling, gradient penalty, and L-BFGS stage. The hardware and software environment is recorded in Appendix~\ref{app:data}. Two families of measurement are reported. The first is the PDE loss $\mathcal{L}_\text{PDE}$, which quantifies how well the equation itself is satisfied and is the metric in which the finite-difference floor appears. The second is the error of the predicted field against the Crank--Nicolson reference, in both the relative $L^2$ and the worst-case $L^\infty$ norms. As argued at the end of Chapter~\ref{ch:methodology}, these two families answer different questions, and the most informative findings of this study emerge precisely from the places where they disagree.
 
 \section{Three-Way Comparison: PDE Residual}
 \label{sec:three_way}
 
+Table~\ref{tab:three_way} reports the converged PDE loss and wall-clock training time for the three methods on the representative sharp-interface case (TC2, sinusoidal initial condition, $\varepsilon = 0.01$). The pattern is unambiguous. The baseline, using exact automatic differentiation, converges to a PDE loss of $2.08 \times 10^{-5}$. The CAN-PINN, identical in every respect except that its spatial second derivative is computed by the finite-difference stencil, converges to $4.37 \times 10^{-3}$ --- roughly $210$ times larger. The Enhanced Adaptive PINN, which keeps exact differentiation and adds the four enhancements, reaches $1.19 \times 10^{-5}$, an improvement of about $43\%$ over the already-strong baseline.
+
 \begin{table}[H]
 \centering
-\caption{PDE residual $\mathcal{L}_\text{PDE}$ comparison across methods (TC2, sin IC, $\varepsilon=0.01$)}
+\caption{Converged PDE loss and training time across methods (TC2, sin IC, $\varepsilon = 0.01$).}
 \label{tab:three_way}
-\begin{tabular}{lccc}
+\begin{tabular}{lccl}
 \toprule
-\textbf{Method} & $\mathcal{L}_\text{PDE}$ & $L^\infty$ & $L^2_\text{rel}$ \\
+\textbf{Method} & $\bm{\mathcal{L}_\text{PDE}}$ & \textbf{Time (s)} & \textbf{Relative to baseline} \\
 \midrule
-Baseline PINN (AD) & $2.94 \times 10^{-5}$ & $0.082$ & $0.31$ \\
-Original CAN-PINN (FD) & $4.37 \times 10^{-3}$ & $0.156$ & $0.37$ \\
-Enhanced Adaptive PINN & $\mathbf{5.80 \times 10^{-6}}$ & $\mathbf{0.074}$ & $\mathbf{0.28}$ \\
-\midrule
-CAN-PINN vs Baseline & $149\times$ worse & $1.9\times$ worse & $1.2\times$ worse \\
-Enhanced vs Baseline & $80\%$ better & $10\%$ better & $10\%$ better \\
+Baseline PINN (AD)        & $2.08 \times 10^{-5}$          & $210$ & --- \\
+Original CAN-PINN (FD)     & $4.37 \times 10^{-3}$          & $167$ & $\approx 210\times$ worse \\
+Enhanced Adaptive PINN    & $\mathbf{1.19 \times 10^{-5}}$ & $572$ & $\approx 43\%$ better \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Two observations are worth drawing out before moving on. First, the finite-difference method is the fastest to train, at $167$ seconds against the baseline's $210$, which is consistent with its avoiding the construction of a second-order derivative graph; its deficit is entirely in accuracy, not speed. Second, the Enhanced Adaptive PINN is by far the most expensive, at $572$ seconds, reflecting the additional cost of the L-BFGS stage and the periodic resampling. Whether its $43\%$ accuracy gain justifies more than doubling the training time is a judgement that depends on the application, and the thesis does not pretend the trade-off is one-sided. Figure~\ref{fig:three_way} presents the same comparison visually, with the finite-difference floor standing clearly apart from the two automatic-differentiation methods.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{../report_figures/fig1_three_way_comparison}
-    \caption{Three-way comparison of PDE residual (left), $L^2$ error (centre), and training time (right) for all methods. The FD error floor is clearly visible — CAN-PINN cannot train below $\approx 4 \times 10^{-3}$.}
+    \includegraphics[width=0.95\textwidth]{fig_ch4_results_three_way.png}
+    \caption[Three-way comparison]{Three-way comparison of the converged PDE loss (note the logarithmic scale) and training time. The two automatic-differentiation methods sit two orders of magnitude below the finite-difference method, whose loss is held up by the truncation floor rather than by incomplete training.}
     \label{fig:three_way}
 \end{figure}
 
-\section{Validation of FD Error Floor}
+\section{Validation of the Finite-Difference Error Floor}
 \label{sec:fd_error}
 
-The Taylor series analysis predicts an irreducible error floor of:
+The claim of Chapter~\ref{ch:methodology} was not merely that the finite-difference method is less accurate, but that its accuracy is capped by a floor predictable in advance from the truncation error. The Taylor analysis gave
 \begin{equation}
-    E_\text{FD} = \frac{h^2}{12}\frac{\partial^4 u}{\partial x^4} \approx 4 \times 10^{-3}
+    E_\text{FD} = \frac{h^2}{12}\,\frac{\partial^4 u}{\partial x^4} \approx 4 \times 10^{-3}
+    \label{eq:floor_recall}
 \end{equation}
-
-Experimental measurement: $\mathcal{L}_\text{PDE}^\text{FD} = 4.37 \times 10^{-3}$. The agreement confirms that the FD error is \textbf{mathematical}, not a training artefact.
+for $h = 1/256$ and $\varepsilon = 0.01$, an estimate formed before training from the stencil width and the expected curvature of the interface alone. The measured converged value is $\mathcal{L}_\text{PDE}^\text{FD} = 4.37 \times 10^{-3}$. The closeness of these two numbers is the point: a quantity computed from a Taylor expansion, with no reference to the network or its training, predicts the level at which training stalls. This agreement is strong evidence that the finite-difference deficit is mathematical in origin --- a property of the discretisation --- and not an artefact of an optimiser that simply needed longer to run. Extended training of the CAN-PINN did not breach this floor, exactly as the analysis requires.
 
 \section{Reference Solutions}
 \label{sec:reference_solutions}
 
+Figure~\ref{fig:cn_reference} shows the Crank--Nicolson reference fields for all four test cases. These are the ground-truth solutions against which the field-accuracy results of the next section are measured. The sharpening effect of small $\varepsilon$ is plainly visible: the $\varepsilon = 0.01$ cases develop thin, near-vertical interfaces, while the $\varepsilon = 0.05$ case transitions more gently. The step initial condition produces the steepest feature of all, which is reflected later in its large $L^\infty$ error.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{../report_figures/fig2_reference_solutions}
-    \caption{Crank-Nicolson reference solutions for all four test cases. Sharp interfaces ($\varepsilon = 0.01$) are visible in TC2 and TC3 cases.}
-    \label{fig:reference}
+    \includegraphics[width=0.95\textwidth]{fig_ch3_cn_reference_solutions.png}
+    \caption[Crank--Nicolson reference solutions]{Crank--Nicolson reference solutions for the four test cases on the $\Delta x = 1/256$, $\Delta t = 10^{-4}$ grid. The interface is sharpest for the step initial condition and for the small-$\varepsilon$ cases, and broadest for $\varepsilon = 0.05$.}
+    \label{fig:cn_reference}
 \end{figure}
 
-\section{L2 Error Analysis}
+\section{Accuracy Against the Reference}
 \label{sec:l2_analysis}
+
+When the predicted fields are compared with the reference, a result emerges that complicates the tidy story of the PDE loss. Table~\ref{tab:accuracy} reports the relative $L^2$ and absolute $L^\infty$ errors for the automatic-differentiation baseline and the finite-difference CAN-PINN across all four cases. The first surprise is how little the two methods differ in field accuracy. On the sharp-interface case where their PDE losses differ by a factor of $210$, their relative $L^2$ errors are $37.3\%$ and $37.4\%$ --- effectively identical. The same near-coincidence holds across the other cases.
+
+\begin{table}[H]
+\centering
+\caption{Field accuracy against the Crank--Nicolson reference. Values are relative $L^2$ and absolute $L^\infty$ errors.}
+\label{tab:accuracy}
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Baseline PINN (AD)}} & \multicolumn{2}{c}{\textbf{CAN-PINN (FD)}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Test case} & $\bm{\varepsilon}$ & $L^2_\text{rel}$ & $L^\infty$ & $L^2_\text{rel}$ & $L^\infty$ \\
+\midrule
+TC2 sin   & $0.01$ & $0.373$ & $0.550$ & $0.374$ & $0.545$ \\
+TC2 step  & $0.01$ & $0.351$ & $0.925$ & $0.347$ & $0.925$ \\
+TC3 sin   & $0.01$ & $0.372$ & $0.543$ & $0.374$ & $0.547$ \\
+TC3 sin   & $0.05$ & $0.207$ & $0.310$ & $0.207$ & $0.310$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second, and more telling, observation is the level at which both methods plateau. For every $\varepsilon = 0.01$ case the relative $L^2$ error sits around $37\%$, while for the smoother $\varepsilon = 0.05$ case it falls to about $21\%$. That the error depends so strongly on $\varepsilon$, yet so weakly on whether derivatives are computed exactly or approximately, points away from differentiation as the limiting factor. Both methods share the same Tanh network, and it is the network --- not the differentiation --- that appears to set the ceiling. This interpretation is developed fully in Chapter~\ref{ch:discussion}; here it is enough to note that the $\varepsilon$-dependence of the plateau, summarised in Figure~\ref{fig:tanh_limit}, is exactly what a representational limitation would predict and what a mere training failure would not.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{../report_figures/fig3_l2_error_summary}
-    \caption{$L^2$ and $L^\infty$ error bars for all test cases. Both Baseline PINN and Enhanced Adaptive PINN plateau at $\approx 37\%$ $L^2$ error for $\varepsilon = 0.01$ — consistent with the Tanh smoothness limitation.}
+    \includegraphics[width=0.9\textwidth]{fig_ch4_l2_error_real.png}
+    \caption[Field error across test cases]{Relative $L^2$ and $L^\infty$ errors across the four test cases. Both the automatic-differentiation and finite-difference methods plateau near $37\%$ for $\varepsilon = 0.01$ and near $21\%$ for $\varepsilon = 0.05$, indicating a limit set by the network rather than by the differentiation scheme.}
     \label{fig:l2_error}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig_ch4_tanh_limitation.png}
+    \caption[Dependence of the error ceiling on $\varepsilon$]{The relative $L^2$ error ceiling as a function of interface sharpness. The plateau falls from roughly $37\%$ at $\varepsilon = 0.01$ to roughly $21\%$ at $\varepsilon = 0.05$, consistent with a smooth network struggling to represent a near-discontinuous interface.}
+    \label{fig:tanh_limit}
 \end{figure}
 
 \section{Solution Quality}
 \label{sec:solution_quality}
 
+Figure~\ref{fig:solution_comp} places the reference solution, the baseline prediction, and the pointwise error side by side for the sharp-interface case. The neural solution captures the bulk structure of the two phases and the broad position of the interface, but smooths the transition between them, and the error is concentrated --- as expected --- in a band along the interface. This is the spatial signature of the representational ceiling: the network does well almost everywhere and pays its entire error budget at the one place the solution is steepest. The $L^\infty$ values in Table~\ref{tab:accuracy} tell the same story numerically, with the step case reaching $0.925$ precisely because its interface is the sharpest of the four.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{../report_figures/fig4_solution_comparison}
-    \caption{Full solution comparison: (1) CN Reference, (2) Baseline PINN prediction, (3) Enhanced Adaptive PINN prediction, (4) absolute difference.}
+    \includegraphics[width=0.95\textwidth]{fig_ch4_solution_panels.png}
+    \caption[Solution comparison]{Predicted field against the reference for the sharp-interface case, with the pointwise absolute error. The error concentrates in a thin band along the interface, where the smooth network cannot match the steep reference transition.}
     \label{fig:solution_comp}
 \end{figure}
-
-\section{Enhancement Ablation}
-\label{sec:ablation}
-
-% TODO: Add ablation study results showing contribution of each enhancement
-\textit{[Table: ablation study — each enhancement added incrementally, showing individual contributions.]}
 
 \section{Optimiser Behaviour}
 \label{sec:optimiser_results}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{../report_figures/figE_training_pipeline}
-    \caption{Training loss curves for Stage 1 (Adam) and Stage 2 (L-BFGS, Enhanced only). L-BFGS reduces PDE loss from $1.40 \times 10^{-5}$ to $5.80 \times 10^{-6}$ (a $2.4\times$ reduction) in 1,000 iterations.}
-    \label{fig:training_curves}
-\end{figure}
+Finally, the contribution of the two-stage optimiser is consistent with its design. The Adam stage carries out the bulk of the work, driving the loss down over its $10{,}000$ epochs, after which the L-BFGS stage provides a final refinement, exploiting curvature to make progress where the first-order method had begun to stall. For the sharp-interface case this second stage brings the Enhanced Adaptive PINN to its converged PDE loss of $1.19 \times 10^{-5}$, below the baseline's $2.08 \times 10^{-5}$. The benefit, however, was not uniform across cases: where the Adam stage had already reached a favourable region the refinement was clear, but on cases with a less cooperative landscape the additional iterations yielded little. This unevenness is reported honestly rather than averaged away, and it tempers any claim that second-order fine-tuning is universally worthwhile; its value is real but conditional on the state in which the first stage leaves the network.

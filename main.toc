@@ -38,28 +38,27 @@
 \contentsline {chapter}{\numberline {4}Results}{24}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Overview}{24}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Three-Way Comparison: PDE Residual}{24}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Validation of FD Error Floor}{24}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Reference Solutions}{25}{section.4.4}%
-\contentsline {section}{\numberline {4.5}L2 Error Analysis}{25}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Solution Quality}{25}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Enhancement Ablation}{25}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Optimiser Behaviour}{25}{section.4.8}%
-\contentsline {chapter}{\numberline {5}Discussion}{26}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Interpretation of the FD Error Floor}{26}{section.5.1}%
-\contentsline {section}{\numberline {5.2}The Tanh Smoothness Limitation}{26}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Effectiveness of Enhancements}{27}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Comparison with CAN-PINN Literature}{27}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Limitations}{27}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Conclusion}{28}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Summary of Findings}{28}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Contributions Revisited}{28}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Future Work}{29}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Concluding Remarks}{29}{section.6.4}%
-\contentsline {chapter}{\numberline {A}Key Code Listings}{30}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Network Architecture}{30}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Automatic Differentiation Residual}{30}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Finite-Difference Residual (CAN-PINN)}{31}{section.A.3}%
-\contentsline {section}{\numberline {A.4}Uncertainty Weighting}{32}{section.A.4}%
-\contentsline {chapter}{\numberline {B}Supplementary Data}{33}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Full Results Tables}{33}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Hardware and Software Environment}{34}{section.B.2}%
+\contentsline {section}{\numberline {4.3}Validation of the Finite-Difference Error Floor}{26}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Reference Solutions}{26}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Accuracy Against the Reference}{27}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Solution Quality}{29}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Optimiser Behaviour}{30}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Discussion}{31}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Interpretation of the FD Error Floor}{31}{section.5.1}%
+\contentsline {section}{\numberline {5.2}The Tanh Smoothness Limitation}{31}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Effectiveness of Enhancements}{32}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Comparison with CAN-PINN Literature}{32}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Limitations}{32}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Conclusion}{33}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Summary of Findings}{33}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Contributions Revisited}{33}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Future Work}{34}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Concluding Remarks}{34}{section.6.4}%
+\contentsline {chapter}{\numberline {A}Key Code Listings}{35}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Network Architecture}{35}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Automatic Differentiation Residual}{35}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Finite-Difference Residual (CAN-PINN)}{36}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Uncertainty Weighting}{37}{section.A.4}%
+\contentsline {chapter}{\numberline {B}Supplementary Data}{38}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Full Results Tables}{38}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Hardware and Software Environment}{39}{section.B.2}%

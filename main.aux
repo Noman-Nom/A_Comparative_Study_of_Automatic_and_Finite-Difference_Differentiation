@@ -155,92 +155,93 @@
 \newlabel{sec:results_overview}{{4.1}{24}{Overview}{section.4.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4.2}Three-Way Comparison: PDE Residual}{24}{section.4.2}\protected@file@percent }
 \newlabel{sec:three_way}{{4.2}{24}{Three-Way Comparison: PDE Residual}{section.4.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces PDE residual $\mathcal  {L}_\text  {PDE}$ comparison across methods (TC2, sin IC, $\varepsilon =0.01$)}}{24}{table.caption.19}\protected@file@percent }
-\newlabel{tab:three_way}{{4.1}{24}{PDE residual $\mathcal {L}_\text {PDE}$ comparison across methods (TC2, sin IC, $\varepsilon =0.01$)}{table.caption.19}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Three-way comparison of PDE residual (left), $L^2$ error (centre), and training time (right) for all methods. The FD error floor is clearly visible — CAN-PINN cannot train below $\approx 4 \times 10^{-3}$.}}{24}{figure.caption.20}\protected@file@percent }
-\newlabel{fig:three_way}{{4.1}{24}{Three-way comparison of PDE residual (left), $L^2$ error (centre), and training time (right) for all methods. The FD error floor is clearly visible — CAN-PINN cannot train below $\approx 4 \times 10^{-3}$}{figure.caption.20}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.3}Validation of FD Error Floor}{24}{section.4.3}\protected@file@percent }
-\newlabel{sec:fd_error}{{4.3}{24}{Validation of FD Error Floor}{section.4.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.4}Reference Solutions}{25}{section.4.4}\protected@file@percent }
-\newlabel{sec:reference_solutions}{{4.4}{25}{Reference Solutions}{section.4.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Crank-Nicolson reference solutions for all four test cases. Sharp interfaces ($\varepsilon = 0.01$) are visible in TC2 and TC3 cases.}}{25}{figure.caption.21}\protected@file@percent }
-\newlabel{fig:reference}{{4.2}{25}{Crank-Nicolson reference solutions for all four test cases. Sharp interfaces ($\varepsilon = 0.01$) are visible in TC2 and TC3 cases}{figure.caption.21}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.5}L2 Error Analysis}{25}{section.4.5}\protected@file@percent }
-\newlabel{sec:l2_analysis}{{4.5}{25}{L2 Error Analysis}{section.4.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces $L^2$ and $L^\infty $ error bars for all test cases. Both Baseline PINN and Enhanced Adaptive PINN plateau at $\approx 37\%$ $L^2$ error for $\varepsilon = 0.01$ — consistent with the Tanh smoothness limitation.}}{25}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:l2_error}{{4.3}{25}{$L^2$ and $L^\infty $ error bars for all test cases. Both Baseline PINN and Enhanced Adaptive PINN plateau at $\approx 37\%$ $L^2$ error for $\varepsilon = 0.01$ — consistent with the Tanh smoothness limitation}{figure.caption.22}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.6}Solution Quality}{25}{section.4.6}\protected@file@percent }
-\newlabel{sec:solution_quality}{{4.6}{25}{Solution Quality}{section.4.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Full solution comparison: (1) CN Reference, (2) Baseline PINN prediction, (3) Enhanced Adaptive PINN prediction, (4) absolute difference.}}{25}{figure.caption.23}\protected@file@percent }
-\newlabel{fig:solution_comp}{{4.4}{25}{Full solution comparison: (1) CN Reference, (2) Baseline PINN prediction, (3) Enhanced Adaptive PINN prediction, (4) absolute difference}{figure.caption.23}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.7}Enhancement Ablation}{25}{section.4.7}\protected@file@percent }
-\newlabel{sec:ablation}{{4.7}{25}{Enhancement Ablation}{section.4.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.8}Optimiser Behaviour}{25}{section.4.8}\protected@file@percent }
-\newlabel{sec:optimiser_results}{{4.8}{25}{Optimiser Behaviour}{section.4.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Training loss curves for Stage 1 (Adam) and Stage 2 (L-BFGS, Enhanced only). L-BFGS reduces PDE loss from $1.40 \times 10^{-5}$ to $5.80 \times 10^{-6}$ (a $2.4\times $ reduction) in 1,000 iterations.}}{25}{figure.caption.24}\protected@file@percent }
-\newlabel{fig:training_curves}{{4.5}{25}{Training loss curves for Stage 1 (Adam) and Stage 2 (L-BFGS, Enhanced only). L-BFGS reduces PDE loss from $1.40 \times 10^{-5}$ to $5.80 \times 10^{-6}$ (a $2.4\times $ reduction) in 1,000 iterations}{figure.caption.24}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {5}Discussion}{26}{chapter.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Converged PDE loss and training time across methods (TC2, sin IC, $\varepsilon = 0.01$).}}{25}{table.caption.19}\protected@file@percent }
+\newlabel{tab:three_way}{{4.1}{25}{Converged PDE loss and training time across methods (TC2, sin IC, $\varepsilon = 0.01$)}{table.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Three-way comparison}}{25}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:three_way}{{4.1}{25}{Three-way comparison}{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Validation of the Finite-Difference Error Floor}{26}{section.4.3}\protected@file@percent }
+\newlabel{sec:fd_error}{{4.3}{26}{Validation of the Finite-Difference Error Floor}{section.4.3}{}}
+\newlabel{eq:floor_recall}{{4.1}{26}{Validation of the Finite-Difference Error Floor}{equation.4.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}Reference Solutions}{26}{section.4.4}\protected@file@percent }
+\newlabel{sec:reference_solutions}{{4.4}{26}{Reference Solutions}{section.4.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Crank--Nicolson reference solutions}}{27}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:cn_reference}{{4.2}{27}{Crank--Nicolson reference solutions}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.5}Accuracy Against the Reference}{27}{section.4.5}\protected@file@percent }
+\newlabel{sec:l2_analysis}{{4.5}{27}{Accuracy Against the Reference}{section.4.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Field accuracy against the Crank--Nicolson reference. Values are relative $L^2$ and absolute $L^\infty $ errors.}}{27}{table.caption.22}\protected@file@percent }
+\newlabel{tab:accuracy}{{4.2}{27}{Field accuracy against the Crank--Nicolson reference. Values are relative $L^2$ and absolute $L^\infty $ errors}{table.caption.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Field error across test cases}}{28}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:l2_error}{{4.3}{28}{Field error across test cases}{figure.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Dependence of the error ceiling on $\varepsilon $}}{28}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:tanh_limit}{{4.4}{28}{Dependence of the error ceiling on $\varepsilon $}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.6}Solution Quality}{29}{section.4.6}\protected@file@percent }
+\newlabel{sec:solution_quality}{{4.6}{29}{Solution Quality}{section.4.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Solution comparison}}{29}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:solution_comp}{{4.5}{29}{Solution comparison}{figure.caption.25}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.7}Optimiser Behaviour}{30}{section.4.7}\protected@file@percent }
+\newlabel{sec:optimiser_results}{{4.7}{30}{Optimiser Behaviour}{section.4.7}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}Discussion}{31}{chapter.5}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:discussion}{{5}{26}{Discussion}{chapter.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.1}Interpretation of the FD Error Floor}{26}{section.5.1}\protected@file@percent }
-\newlabel{sec:fd_discussion}{{5.1}{26}{Interpretation of the FD Error Floor}{section.5.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.2}The Tanh Smoothness Limitation}{26}{section.5.2}\protected@file@percent }
-\newlabel{sec:tanh_limitation}{{5.2}{26}{The Tanh Smoothness Limitation}{section.5.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.3}Effectiveness of Enhancements}{27}{section.5.3}\protected@file@percent }
-\newlabel{sec:enhancement_discussion}{{5.3}{27}{Effectiveness of Enhancements}{section.5.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.4}Comparison with CAN-PINN Literature}{27}{section.5.4}\protected@file@percent }
-\newlabel{sec:comparison_lit}{{5.4}{27}{Comparison with CAN-PINN Literature}{section.5.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.5}Limitations}{27}{section.5.5}\protected@file@percent }
-\newlabel{sec:limitations}{{5.5}{27}{Limitations}{section.5.5}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}Conclusion}{28}{chapter.6}\protected@file@percent }
+\newlabel{ch:discussion}{{5}{31}{Discussion}{chapter.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Interpretation of the FD Error Floor}{31}{section.5.1}\protected@file@percent }
+\newlabel{sec:fd_discussion}{{5.1}{31}{Interpretation of the FD Error Floor}{section.5.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}The Tanh Smoothness Limitation}{31}{section.5.2}\protected@file@percent }
+\newlabel{sec:tanh_limitation}{{5.2}{31}{The Tanh Smoothness Limitation}{section.5.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Effectiveness of Enhancements}{32}{section.5.3}\protected@file@percent }
+\newlabel{sec:enhancement_discussion}{{5.3}{32}{Effectiveness of Enhancements}{section.5.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Comparison with CAN-PINN Literature}{32}{section.5.4}\protected@file@percent }
+\newlabel{sec:comparison_lit}{{5.4}{32}{Comparison with CAN-PINN Literature}{section.5.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Limitations}{32}{section.5.5}\protected@file@percent }
+\newlabel{sec:limitations}{{5.5}{32}{Limitations}{section.5.5}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Conclusion}{33}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:conclusion}{{6}{28}{Conclusion}{chapter.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}Summary of Findings}{28}{section.6.1}\protected@file@percent }
-\newlabel{sec:summary}{{6.1}{28}{Summary of Findings}{section.6.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Contributions Revisited}{28}{section.6.2}\protected@file@percent }
-\newlabel{sec:contributions_revisited}{{6.2}{28}{Contributions Revisited}{section.6.2}{}}
+\newlabel{ch:conclusion}{{6}{33}{Conclusion}{chapter.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Summary of Findings}{33}{section.6.1}\protected@file@percent }
+\newlabel{sec:summary}{{6.1}{33}{Summary of Findings}{section.6.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Contributions Revisited}{33}{section.6.2}\protected@file@percent }
+\newlabel{sec:contributions_revisited}{{6.2}{33}{Contributions Revisited}{section.6.2}{}}
 \citation{tancik2020fourier}
 \citation{li2020fourier}
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Future Work}{29}{section.6.3}\protected@file@percent }
-\newlabel{sec:future_work}{{6.3}{29}{Future Work}{section.6.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.4}Concluding Remarks}{29}{section.6.4}\protected@file@percent }
-\newlabel{sec:concluding}{{6.4}{29}{Concluding Remarks}{section.6.4}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {A}Key Code Listings}{30}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Future Work}{34}{section.6.3}\protected@file@percent }
+\newlabel{sec:future_work}{{6.3}{34}{Future Work}{section.6.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Concluding Remarks}{34}{section.6.4}\protected@file@percent }
+\newlabel{sec:concluding}{{6.4}{34}{Concluding Remarks}{section.6.4}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {A}Key Code Listings}{35}{appendix.A}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{app:code}{{A}{30}{Key Code Listings}{appendix.A}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.1}Network Architecture}{30}{section.A.1}\protected@file@percent }
-\newlabel{app:network}{{A.1}{30}{Network Architecture}{section.A.1}{}}
-\newlabel{lst:network}{{A.1}{30}{PINN network architecture (PyTorch)}{lstlisting.A.1}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.1}{\ignorespaces PINN network architecture (PyTorch)}}{30}{lstlisting.A.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {A.2}Automatic Differentiation Residual}{30}{section.A.2}\protected@file@percent }
-\newlabel{app:ad_residual}{{A.2}{30}{Automatic Differentiation Residual}{section.A.2}{}}
-\newlabel{lst:ad}{{A.2}{31}{PDE residual via automatic differentiation}{lstlisting.A.2}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.2}{\ignorespaces PDE residual via automatic differentiation}}{31}{lstlisting.A.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {A.3}Finite-Difference Residual (CAN-PINN)}{31}{section.A.3}\protected@file@percent }
-\newlabel{app:fd_residual}{{A.3}{31}{Finite-Difference Residual (CAN-PINN)}{section.A.3}{}}
-\newlabel{lst:fd}{{A.3}{31}{PDE residual via finite differences (CAN-PINN)}{lstlisting.A.3}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.3}{\ignorespaces PDE residual via finite differences (CAN-PINN)}}{31}{lstlisting.A.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {A.4}Uncertainty Weighting}{32}{section.A.4}\protected@file@percent }
-\newlabel{app:uncertainty}{{A.4}{32}{Uncertainty Weighting}{section.A.4}{}}
-\newlabel{lst:uncertainty}{{A.4}{32}{Uncertainty-weighted loss (Enhancement 1)}{lstlisting.A.4}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.4}{\ignorespaces Uncertainty-weighted loss (Enhancement 1)}}{32}{lstlisting.A.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {B}Supplementary Data}{33}{appendix.B}\protected@file@percent }
+\newlabel{app:code}{{A}{35}{Key Code Listings}{appendix.A}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A.1}Network Architecture}{35}{section.A.1}\protected@file@percent }
+\newlabel{app:network}{{A.1}{35}{Network Architecture}{section.A.1}{}}
+\newlabel{lst:network}{{A.1}{35}{PINN network architecture (PyTorch)}{lstlisting.A.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.1}{\ignorespaces PINN network architecture (PyTorch)}}{35}{lstlisting.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A.2}Automatic Differentiation Residual}{35}{section.A.2}\protected@file@percent }
+\newlabel{app:ad_residual}{{A.2}{35}{Automatic Differentiation Residual}{section.A.2}{}}
+\newlabel{lst:ad}{{A.2}{36}{PDE residual via automatic differentiation}{lstlisting.A.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.2}{\ignorespaces PDE residual via automatic differentiation}}{36}{lstlisting.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A.3}Finite-Difference Residual (CAN-PINN)}{36}{section.A.3}\protected@file@percent }
+\newlabel{app:fd_residual}{{A.3}{36}{Finite-Difference Residual (CAN-PINN)}{section.A.3}{}}
+\newlabel{lst:fd}{{A.3}{36}{PDE residual via finite differences (CAN-PINN)}{lstlisting.A.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.3}{\ignorespaces PDE residual via finite differences (CAN-PINN)}}{36}{lstlisting.A.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A.4}Uncertainty Weighting}{37}{section.A.4}\protected@file@percent }
+\newlabel{app:uncertainty}{{A.4}{37}{Uncertainty Weighting}{section.A.4}{}}
+\newlabel{lst:uncertainty}{{A.4}{37}{Uncertainty-weighted loss (Enhancement 1)}{lstlisting.A.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {A.4}{\ignorespaces Uncertainty-weighted loss (Enhancement 1)}}{37}{lstlisting.A.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {B}Supplementary Data}{38}{appendix.B}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{app:data}{{B}{33}{Supplementary Data}{appendix.B}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B.1}Full Results Tables}{33}{section.B.1}\protected@file@percent }
-\newlabel{app:full_results}{{B.1}{33}{Full Results Tables}{section.B.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {B.1}{\ignorespaces Complete results across all four test cases}}{33}{table.caption.25}\protected@file@percent }
-\newlabel{tab:full_results}{{B.1}{33}{Complete results across all four test cases}{table.caption.25}{}}
+\newlabel{app:data}{{B}{38}{Supplementary Data}{appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B.1}Full Results Tables}{38}{section.B.1}\protected@file@percent }
+\newlabel{app:full_results}{{B.1}{38}{Full Results Tables}{section.B.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.1}{\ignorespaces Complete results across all four test cases}}{38}{table.caption.26}\protected@file@percent }
+\newlabel{tab:full_results}{{B.1}{38}{Complete results across all four test cases}{table.caption.26}{}}
 \bibstyle{ieeetr}
 \bibdata{references}
-\@writefile{toc}{\contentsline {section}{\numberline {B.2}Hardware and Software Environment}{34}{section.B.2}\protected@file@percent }
-\newlabel{app:environment}{{B.2}{34}{Hardware and Software Environment}{section.B.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {B.2}{\ignorespaces Computational environment}}{34}{table.caption.26}\protected@file@percent }
-\newlabel{tab:environment}{{B.2}{34}{Computational environment}{table.caption.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B.2}Hardware and Software Environment}{39}{section.B.2}\protected@file@percent }
+\newlabel{app:environment}{{B.2}{39}{Hardware and Software Environment}{section.B.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.2}{\ignorespaces Computational environment}}{39}{table.caption.27}\protected@file@percent }
+\newlabel{tab:environment}{{B.2}{39}{Computational environment}{table.caption.27}{}}
 \bibcite{raissi2019physics}{{1}{}{{}}{{}}}
 \bibcite{allen1979microscopic}{{2}{}{{}}{{}}}
 \bibcite{baydin2018automatic}{{3}{}{{}}{{}}}
@@ -262,4 +263,4 @@
 \bibcite{daw2022stochastic}{{19}{}{{}}{{}}}
 \bibcite{tancik2020fourier}{{20}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\gdef \@abspage@last{49}
+\gdef \@abspage@last{54}
