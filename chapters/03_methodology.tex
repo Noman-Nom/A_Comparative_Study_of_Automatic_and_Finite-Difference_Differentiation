@@ -4,35 +4,39 @@
 \chapter{Methodology}
 \label{ch:methodology}
 
+This chapter sets out the problem precisely, describes the network and reference solver common to every experiment, and then develops the three methods in turn. The aim throughout is a comparison in which the differentiation strategy --- and, for the enhanced method, a small set of deliberate additions --- is the only thing that changes. Architecture, data, optimiser settings, and training budget are held fixed so that any difference in the results can be attributed to the methodology rather than to incidental choices.
+
 \section{Problem Formulation}
 \label{sec:formulation}
 
-We consider the one-dimensional Allen-Cahn phase-field equation:
+The governing equation studied throughout is the one-dimensional Allen--Cahn phase-field equation,
 \begin{equation}
-    \frac{\partial u}{\partial t} = \varepsilon \frac{\partial^2 u}{\partial x^2} + u - u^3, \quad (x,t) \in [0,1] \times [0,T]
+    \pderr{u}{t} = \varepsilon \, \pdderr{u}{x} + u - u^3,
+    \qquad (x,t) \in [0,1] \times [0,T],
     \label{eq:allen_cahn_main}
 \end{equation}
-subject to:
+together with an initial condition and homogeneous Dirichlet boundary conditions,
 \begin{align}
-    u(x, 0) &= u_0(x), \quad x \in [0,1] \quad \text{(Initial Condition)} \\
-    u(0, t) &= u(1, t) = 0, \quad t \in [0,T] \quad \text{(Boundary Conditions)}
+    u(x, 0) &= u_0(x), & x &\in [0,1], \label{eq:ic}\\
+    u(0, t) &= u(1, t) = 0, & t &\in [0,T]. \label{eq:bc}
 \end{align}
+The diffusion coefficient $\varepsilon$ fixes the width of the interface between the two phases, and it is the single parameter through which the difficulty of the problem is varied. Everything that follows is designed around the fact that small $\varepsilon$ produces steep interfaces whose high spatial derivatives are what expose the differences between the methods.
 
 \subsection{Test Cases}
 \label{subsec:test_cases}
 
-Four test cases are evaluated:
+Four test cases are used, summarised in Table~\ref{tab:test_cases}. They are constructed to span a range of interface sharpness: the same sinusoidal initial profile is solved at both $\varepsilon = 0.01$ and the gentler $\varepsilon = 0.05$, and a discontinuous step profile is included to probe the most demanding regime of all. Comparing results across these cases is what allows the $\varepsilon$-dependence of the errors --- both the finite-difference floor and the representational ceiling discussed later --- to be tested rather than merely asserted.
 
 \begin{table}[H]
 \centering
-\caption{Test cases for numerical experiments}
+\caption{Test cases for the numerical experiments.}
 \label{tab:test_cases}
 \begin{tabular}{llll}
 \toprule
-\textbf{ID} & \textbf{Initial Condition} $u_0(x)$ & \textbf{$\varepsilon$} & \textbf{Interface Type} \\
+\textbf{ID} & \textbf{Initial condition} $u_0(x)$ & $\bm{\varepsilon}$ & \textbf{Interface type} \\
 \midrule
 TC2-sin  & $\sin(\pi x)$ & $0.01$ & Sharp \\
-TC2-step & Step function & $0.01$ & Very Sharp \\
+TC2-step & Step function & $0.01$ & Very sharp \\
 TC3-sin  & $\sin(\pi x)$ & $0.01$ & Sharp \\
 TC3-sin  & $\sin(\pi x)$ & $0.05$ & Smooth \\
 \bottomrule
@@ -42,127 +46,185 @@ TC3-sin  & $\sin(\pi x)$ & $0.05$ & Smooth \\
 \subsection{Reference Solution}
 \label{subsec:reference}
 
-Ground-truth solutions are computed using the Crank-Nicolson (CN) finite-difference scheme with spatial resolution $\Delta x = 1/256$ and time step $\Delta t = 10^{-4}$, achieving accuracy of $\mathcal{O}(10^{-7})$:
+Because the cubic nonlinearity rules out a closed-form solution, every accuracy figure in this thesis is measured against a high-resolution numerical reference rather than an analytic one. That reference is produced by a Crank--Nicolson finite-difference solver on a fine grid, with spatial spacing $\Delta x = 1/256$ and time step $\Delta t = 10^{-4}$. The Crank--Nicolson scheme is second-order accurate in both space and time and unconditionally stable for the linear diffusion term, which on this grid yields a solution accurate to roughly $\mathcal{O}(10^{-7})$ --- several orders of magnitude finer than the errors of any PINN considered here, so that it can serve as ground truth without itself being a source of meaningful error. Writing $\delta_x^2$ for the standard second-order central-difference operator, the update reads
 \begin{equation}
-    \frac{u^{n+1}_j - u^n_j}{\Delta t} = \frac{\varepsilon}{2} \left( \delta_x^2 u^{n+1}_j + \delta_x^2 u^n_j \right) + u^n_j - (u^n_j)^3
+    \frac{u^{n+1}_j - u^n_j}{\Delta t}
+    = \frac{\varepsilon}{2}\left(\delta_x^2 u^{n+1}_j + \delta_x^2 u^n_j\right) + u^n_j - (u^n_j)^3.
+    \label{eq:crank_nicolson}
 \end{equation}
-where $\delta_x^2$ denotes the second-order central-difference operator.
+The nonlinear reaction term is treated explicitly, which is adequate at this time step. The resulting reference fields for the four test cases are shown later in Figure~\ref{fig:cn_reference}; they are the yardstick against which all three PINN variants are judged.
 
 \section{Network Architecture}
 \label{sec:architecture}
 
-All three methods share the same fully-connected neural network architecture:
+All three methods share a single network so that the comparison is not confounded by architectural differences. The network is a fully connected map
 \begin{equation}
-    u_\theta : \mathbb{R}^2 \to \mathbb{R}, \quad (x,t) \mapsto u_\theta(x,t)
+    u_\theta : \R^2 \to \R, \qquad (x,t) \mapsto u_\theta(x,t),
 \end{equation}
+taking the space--time coordinate as input and returning the scalar order parameter. It has two input neurons, three hidden layers of fifty neurons each, and a single output neuron, for a total of $5{,}301$ trainable parameters. Weights are initialised by the Xavier uniform scheme and biases at zero, which keeps the variance of activations stable across layers at the start of training. The architecture is illustrated in Figure~\ref{fig:network_arch}.
 
-\begin{itemize}
-    \item \textbf{Input layer}: 2 neurons $(x, t)$
-    \item \textbf{Hidden layers}: $3 \times 50$ neurons with Tanh activation
-    \item \textbf{Output layer}: 1 neuron $u$
-    \item \textbf{Total parameters}: $5{,}301$
-    \item \textbf{Initialisation}: Xavier uniform
-\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig_ch3_network_architecture.png}
+    \caption[Network architecture]{The fully connected network shared by all three methods: two inputs $(x,t)$, three hidden layers of fifty Tanh neurons, and a single scalar output $u_\theta(x,t)$, totalling $5{,}301$ parameters.}
+    \label{fig:network_arch}
+\end{figure}
 
-The Tanh activation function is chosen for its smooth differentiability, required for AD-based derivative computation.
+The choice of the hyperbolic-tangent activation is deliberate and consequential. Because automatic differentiation must be applied to the network up to second order to evaluate the PDE residual, the activation must be smooth enough to admit those derivatives without introducing artefacts; Tanh, being infinitely differentiable, satisfies this comfortably. The same smoothness, however, is later shown to impose a fundamental limit on how sharply the network can represent an interface --- a tension between what the method needs and what it can ultimately achieve that is taken up in Chapters~\ref{ch:results} and~\ref{ch:discussion}.
 
 \section{Method 1: Baseline PINN}
 \label{sec:baseline_pinn}
 
-The Baseline PINN uses automatic differentiation for all derivatives. The PDE residual is:
+The baseline computes every derivative in the governing equation by automatic differentiation. Given the network output $u_\theta$, the residual of~\eqref{eq:allen_cahn_main} at a point is
 \begin{equation}
-    f_\text{AD}(x,t) = \frac{\partial u_\theta}{\partial t} - \varepsilon \frac{\partial^2 u_\theta}{\partial x^2} - u_\theta + u_\theta^3
+    f_\text{AD}(x,t) = \pderr{u_\theta}{t} - \varepsilon\,\pdderr{u_\theta}{x} - u_\theta + u_\theta^3,
+    \label{eq:residual_ad}
 \end{equation}
+where both the temporal derivative and the second spatial derivative are obtained exactly through repeated application of \texttt{torch.autograd.grad}. The second spatial derivative in particular requires differentiating the graph twice, building $\partial u_\theta/\partial x$ first and then differentiating it again with the computational graph retained. Figure~\ref{fig:comp_graph} traces this construction. The derivatives so obtained are exact up to floating-point round-off, on the order of $10^{-16}$, so the residual~\eqref{eq:residual_ad} contains no approximation error of its own; whatever it reports is a faithful measure of how well the network satisfies the physics.
 
-where $\partial u_\theta / \partial t$ and $\partial^2 u_\theta / \partial x^2$ are computed exactly via \texttt{torch.autograd.grad}. The total loss is:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig_ch3_computational_graph.png}
+    \caption[Computational graph for the PDE residual]{Construction of the PDE residual by automatic differentiation. The first spatial derivative is obtained from the network output, then differentiated a second time --- with the graph retained --- to yield $\partial^2 u_\theta/\partial x^2$ exactly.}
+    \label{fig:comp_graph}
+\end{figure}
+
+The training objective is the unweighted sum of the three residual terms,
 \begin{equation}
-    \mathcal{L}_\text{Baseline} = \mathcal{L}_\text{PDE} + \mathcal{L}_\text{IC} + \mathcal{L}_\text{BC}
+    \mathcal{L}_\text{Baseline} = \mathcal{L}_\text{PDE} + \mathcal{L}_\text{IC} + \mathcal{L}_\text{BC},
+    \label{eq:baseline_loss}
 \end{equation}
+each defined as a mean-squared residual over its respective set of sampled points. This deliberately plain formulation makes the baseline a clean reference point: any improvement reported for the enhanced method must be earned over and above what exact differentiation with an unweighted loss already delivers.
 
 \section{Method 2: Original CAN-PINN}
 \label{sec:canpinn}
 
-The Original CAN-PINN \cite{gao2022canpinn} replaces the AD second derivative with a finite-difference approximation:
+The second method follows the CAN-PINN approach~\cite{gao2022canpinn, chiu2022can} in replacing the automatically differentiated second derivative with a finite-difference stencil evaluated on the network itself,
 \begin{equation}
-    \left.\frac{\partial^2 u_\theta}{\partial x^2}\right|_\text{FD} = \frac{u_\theta(x+h,t) - 2u_\theta(x,t) + u_\theta(x-h,t)}{h^2}
+    \left.\pdderr{u_\theta}{x}\right|_\text{FD}
+    = \frac{u_\theta(x+h,t) - 2u_\theta(x,t) + u_\theta(x-h,t)}{h^2}.
+    \label{eq:fd_stencil}
 \end{equation}
+Everything else --- the temporal derivative, the loss structure, the network, the optimiser --- is identical to the baseline. The single change is the route by which $\partial^2 u_\theta/\partial x^2$ enters the residual, which is exactly what makes this a clean test of the differentiation strategy. Figure~\ref{fig:derivatives} contrasts the two routes side by side.
 
-By Taylor expansion:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig_ch3_derivatives_comparison.png}
+    \caption[Automatic versus finite-difference differentiation]{The two ways of obtaining the spatial derivative inside a PINN. Automatic differentiation traverses the computational graph for an exact result; the finite-difference stencil evaluates the network at neighbouring points and inherits a truncation error that depends on the solution's curvature.}
+    \label{fig:derivatives}
+\end{figure}
+
+A Taylor expansion of~\eqref{eq:fd_stencil} about $x$ exposes the cost of this substitution. The stencil reproduces the true second derivative only up to a correction term,
 \begin{equation}
-    \left.\frac{\partial^2 u_\theta}{\partial x^2}\right|_\text{FD} = \frac{\partial^2 u_\theta}{\partial x^2} - \frac{h^2}{12}\frac{\partial^4 u_\theta}{\partial x^4} + \mathcal{O}(h^4)
+    \left.\pdderr{u_\theta}{x}\right|_\text{FD}
+    = \pdderr{u_\theta}{x} - \frac{h^2}{12}\,\frac{\partial^4 u_\theta}{\partial x^4} + \mathcal{O}(h^4),
+    \label{eq:fd_truncation}
 \end{equation}
+so the residual computed by this method differs from the true residual by a truncation error
+\begin{equation}
+    E_\text{FD} = \frac{h^2}{12}\,\frac{\partial^4 u}{\partial x^4}.
+    \label{eq:fd_error}
+\end{equation}
+The decisive feature of~\eqref{eq:fd_error} is that it depends only on the stencil width $h$ and the fourth derivative of the solution, not on the network weights. Training adjusts $\theta$ to reduce the residual the network can see, but it cannot touch a discrepancy that lives in the discretisation. The error is, in this precise sense, permanent: no schedule, optimiser, or training duration removes it.
 
-The truncation error $E_\text{FD} = \frac{h^2}{12}\frac{\partial^4 u}{\partial x^4}$ is \textbf{permanent} — it persists regardless of training duration.
-
-\subsection{Quantification of Error Floor}
+\subsection{Quantifying the Error Floor}
 \label{subsec:error_floor}
 
-For the Allen-Cahn equation with $h = 1/256$ and $\varepsilon = 0.01$:
-\begin{align}
-    \left|\frac{\partial^4 u}{\partial x^4}\right| &\sim \mathcal{O}\!\left(\frac{1}{\varepsilon^2}\right) = \mathcal{O}(10^4) \\
-    E_\text{FD} &\approx \frac{(1/256)^2}{12} \times 10^4 \approx 4 \times 10^{-3}
-\end{align}
-
-This matches the experimental observation of $\mathcal{L}_\text{PDE}^\text{FD} = 4.37 \times 10^{-3}$.
+The size of this permanent error can be estimated in advance for the sharp-interface case. Across an Allen--Cahn interface the solution varies over a length scale set by $\sqrt{\varepsilon}$, so successive derivatives grow with falling $\varepsilon$, and the fourth derivative scales as
+\begin{equation}
+    \left|\frac{\partial^4 u}{\partial x^4}\right| \sim \mathcal{O}\!\left(\frac{1}{\varepsilon^2}\right) = \mathcal{O}(10^4)
+    \qquad \text{for } \varepsilon = 0.01.
+\end{equation}
+Substituting this together with $h = 1/256$ into~\eqref{eq:fd_error} gives
+\begin{equation}
+    E_\text{FD} \approx \frac{(1/256)^2}{12}\times 10^4 \approx 4 \times 10^{-3}.
+    \label{eq:floor_estimate}
+\end{equation}
+This prediction is made before any training takes place, and it is borne out by experiment: the finite-difference method settles at a PDE loss of $\mathcal{L}_\text{PDE}^\text{FD} = 4.37 \times 10^{-3}$, in close agreement with~\eqref{eq:floor_estimate}. The match between an a-priori Taylor estimate and the measured training floor is one of the central results of the thesis, and it is examined in detail in Chapter~\ref{ch:results}.
 
 \section{Method 3: Enhanced Adaptive PINN}
 \label{sec:enhanced_pinn}
 
-The Enhanced Adaptive PINN retains exact AD derivatives and adds four adaptive enhancements.
+The third method keeps the exact automatic differentiation of the baseline and adds four enhancements, each addressing a distinct weakness of the plain formulation. Because it abandons the finite-difference stencil entirely, it is not a CAN-PINN; the defining numerical-differentiation ingredient is absent. It is therefore called an Enhanced Adaptive PINN. The four enhancements are developed below and then combined into a single two-stage training procedure.
 
 \subsection{Enhancement 1: Uncertainty-Weighted Loss}
 \label{subsec:uncertainty}
 
-Following \citet{kendall2018multi}, we introduce learnable log-variance parameters $\log \sigma_i^2$ for each loss component:
+The unweighted sum in~\eqref{eq:baseline_loss} implicitly assumes that the PDE, initial-condition, and boundary-condition residuals deserve equal emphasis, which is rarely true and awkward to tune by hand. Following \citet{kendall2018multi}, each term is instead assigned a learnable log-variance parameter and weighted accordingly,
 \begin{equation}
-    \mathcal{L}_\text{UW} = \frac{1}{2\sigma_\text{PDE}^2}\mathcal{L}_\text{PDE} + \log\sigma_\text{PDE}^2 + \frac{1}{2\sigma_\text{IC}^2}\mathcal{L}_\text{IC} + \log\sigma_\text{IC}^2 + \frac{1}{2\sigma_\text{BC}^2}\mathcal{L}_\text{BC} + \log\sigma_\text{BC}^2
+    \mathcal{L}_\text{UW}
+    = \frac{1}{2\sigma_\text{PDE}^2}\mathcal{L}_\text{PDE} + \log\sigma_\text{PDE}^2
+    + \frac{1}{2\sigma_\text{IC}^2}\mathcal{L}_\text{IC} + \log\sigma_\text{IC}^2
+    + \frac{1}{2\sigma_\text{BC}^2}\mathcal{L}_\text{BC} + \log\sigma_\text{BC}^2,
+    \label{eq:uw_loss}
 \end{equation}
+so that the effective weight of each term, $w_i = \tfrac{1}{2\sigma_i^2} = \tfrac12\exp(-\log\sigma_i^2)$, is learned jointly with the network rather than fixed in advance. The logarithmic terms act as a barrier against the degenerate solution of inflating every uncertainty to drive the weighted losses to zero. In practice the network discovers a balance that would be tedious to find by manual sweeping; Figure~\ref{fig:uncertainty} shows how the learned weights evolve over training.
 
-The weights $w_i = \frac{1}{2\sigma_i^2} = \frac{1}{2}\exp(-\log\sigma_i^2)$ are updated jointly with the network parameters during training.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig_ch3_uncertainty_weights.png}
+    \caption[Learned uncertainty weights]{Evolution of the learnable loss weights under the uncertainty-weighting scheme. The network adjusts the relative emphasis on the PDE, initial-condition, and boundary-condition terms automatically over the course of training.}
+    \label{fig:uncertainty}
+\end{figure}
 
 \subsection{Enhancement 2: Residual-Based Adaptive Sampling}
 \label{subsec:adaptive_sampling}
 
-Every $N_\text{adapt} = 3{,}000$ training epochs, the $10\%$ of collocation points with the lowest PDE residual magnitude are replaced with new uniformly sampled points. This concentrates computational effort in high-residual regions where the PDE is poorly satisfied.
+Uniform collocation wastes effort on regions the network already fits well. To redirect that effort, the sampling is made adaptive: every $3{,}000$ epochs the ten percent of collocation points with the smallest residual magnitude are discarded and replaced by new points drawn uniformly from the domain. Over training this steadily migrates the collocation set toward the regions where the equation is hardest to satisfy --- in this problem, the moving interface --- without ever fully abandoning coverage elsewhere, since replacement points are drawn from the whole domain. The mechanism follows the residual-based and failure-informed sampling ideas of \citet{han2022residual} and \citet{gao2023failure}.
 
 \subsection{Enhancement 3: Gradient Penalty}
 \label{subsec:gradient_penalty}
 
-A spatial gradient penalty is added to suppress oscillations near sharp interfaces:
+Near a steep interface a PINN is prone to small spurious oscillations. A lightly weighted penalty on the spatial gradient discourages these,
 \begin{equation}
-    \mathcal{L}_\text{GP} = \lambda \cdot \frac{1}{N_\text{PDE}} \sum_{k=1}^{N_\text{PDE}} \left(\frac{\partial u_\theta}{\partial x}(x_k, t_k)\right)^2
+    \mathcal{L}_\text{GP}
+    = \lambda \cdot \frac{1}{N_\text{PDE}} \sum_{k=1}^{N_\text{PDE}}
+    \left(\pderr{u_\theta}{x}(x_k, t_k)\right)^2,
+    \qquad \lambda = 10^{-5}.
+    \label{eq:grad_penalty}
 \end{equation}
-with $\lambda = 10^{-5}$.
+The weight $\lambda$ is intentionally small. Too large a value would smear the genuine sharp gradient that the solution is supposed to have, defeating the purpose; at $10^{-5}$ the penalty suppresses oscillation while leaving the true interface essentially untouched, in line with the gradient-regularisation analysis of \citet{wang2023gradient}.
 
 \subsection{Enhancement 4: L-BFGS Fine-Tuning}
 \label{subsec:lbfgs}
 
-After $10{,}000$ Adam epochs, $1{,}000$ iterations of L-BFGS with strong Wolfe line search are applied. The two-stage total loss:
+Adam is robust at navigating the non-convex landscape early in training but tends to stall as it nears a minimum. The fourth enhancement therefore adds a second optimisation stage: after $10{,}000$ Adam epochs, training switches to $1{,}000$ iterations of L-BFGS with a strong-Wolfe line search. As a quasi-Newton method, L-BFGS exploits curvature information to make rapid progress in the neighbourhood of a minimum where a first-order method crawls~\cite{nocedal2006numerical, rahman2023two}. The objective optimised in both stages combines the uncertainty-weighted loss with the gradient penalty,
 \begin{equation}
-    \mathcal{L}_\text{total} = \mathcal{L}_\text{UW} + \mathcal{L}_\text{GP}
+    \mathcal{L}_\text{total} = \mathcal{L}_\text{UW} + \mathcal{L}_\text{GP}.
+    \label{eq:total_loss}
 \end{equation}
+The complete two-stage pipeline, including the periodic resampling, is depicted in Figure~\ref{fig:pipeline}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig_ch3_training_real.png}
+    \caption[Two-stage training pipeline]{The Enhanced Adaptive PINN training pipeline: a first stage of Adam optimisation with periodic residual-based resampling, followed by a second stage of L-BFGS fine-tuning that refines the solution near the minimum.}
+    \label{fig:pipeline}
+\end{figure}
 
 \section{Training Configuration}
 \label{sec:training}
 
+The hyperparameters common to the experiments are collected in Table~\ref{tab:hyperparams}. The same values are used for all three methods wherever they apply; the L-BFGS stage, the adaptive resampling, and the gradient penalty are exercised only by the Enhanced Adaptive PINN, while the baseline and CAN-PINN share the identical first-stage Adam configuration. Keeping these settings fixed is what licenses attributing differences in the results to the methods themselves.
+
 \begin{table}[H]
 \centering
-\caption{Training hyperparameters}
+\caption{Training hyperparameters.}
 \label{tab:hyperparams}
 \begin{tabular}{lll}
 \toprule
 \textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
 \midrule
-Collocation points & $20{,}000$ & PDE training points \\
-IC points & $1{,}000$ & Initial condition points \\
-BC points & $200$ & Boundary condition points \\
-Adam learning rate & $0.001$ & Initial learning rate \\
-Adam $\beta_1, \beta_2$ & $0.9, 0.999$ & Moment decay rates \\
-Adam epochs & $10{,}000$ & First-stage training \\
-L-BFGS iterations & $1{,}000$ & Second-stage (Enhanced only) \\
-Adaptive sampling interval & $3{,}000$ epochs & Resampling frequency \\
-Replace ratio & $10\%$ & Fraction of points replaced \\
-Gradient penalty $\lambda$ & $10^{-5}$ & Regularisation strength \\
+Collocation points        & $20{,}000$        & PDE training points \\
+IC points                 & $1{,}000$         & Initial-condition points \\
+BC points                 & $200$             & Boundary-condition points \\
+Adam learning rate        & $0.001$           & Initial learning rate \\
+Adam $\beta_1, \beta_2$   & $0.9,\ 0.999$     & Moment decay rates \\
+Adam epochs               & $10{,}000$        & First-stage training \\
+L-BFGS iterations         & $1{,}000$         & Second stage (Enhanced only) \\
+Adaptive sampling interval& $3{,}000$ epochs  & Resampling frequency \\
+Replace ratio             & $10\%$            & Fraction of points replaced \\
+Gradient penalty $\lambda$& $10^{-5}$         & Regularisation strength \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -170,8 +232,19 @@ Gradient penalty $\lambda$ & $10^{-5}$ & Regularisation strength \\
 \section{Evaluation Metrics}
 \label{sec:metrics}
 
-\begin{align}
-    L^2_\text{rel} &= \frac{\|u_\theta - u_\text{ref}\|_2}{\|u_\text{ref}\|_2} \\
-    L^\infty &= \max_{i,j} |u_\theta(x_i, t_j) - u_\text{ref}(x_i, t_j)| \\
-    \mathcal{L}_\text{PDE} &= \frac{1}{N}\sum_{k=1}^N f(x_k, t_k)^2
-\end{align}
+Three quantities are reported. The relative $L^2$ error measures the overall fidelity of the predicted field against the Crank--Nicolson reference,
+\begin{equation}
+    L^2_\text{rel} = \frac{\norm{u_\theta - u_\text{ref}}_2}{\norm{u_\text{ref}}_2},
+    \label{eq:l2_rel}
+\end{equation}
+while the $L^\infty$ error captures the worst pointwise discrepancy, which is the most sensitive to a mis-resolved interface,
+\begin{equation}
+    L^\infty = \max_{i,j}\,\abs{u_\theta(x_i, t_j) - u_\text{ref}(x_i, t_j)}.
+    \label{eq:linf}
+\end{equation}
+Finally, the PDE loss
+\begin{equation}
+    \mathcal{L}_\text{PDE} = \frac{1}{N}\sum_{k=1}^N f(x_k, t_k)^2
+    \label{eq:pde_loss_metric}
+\end{equation}
+measures how well the equation itself is satisfied, independently of the reference solution. The distinction between the last metric and the first two is important to the argument of this thesis: a method may drive its own residual low and still differ from the true solution, and conversely the finite-difference floor of Section~\ref{subsec:error_floor} is visible precisely in $\mathcal{L}_\text{PDE}$. Reading the three metrics together, rather than any one alone, is what separates a genuine improvement from an artefact of how error is measured.
