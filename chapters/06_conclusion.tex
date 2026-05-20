@@ -7,48 +7,25 @@
 \section{Summary of Findings}
 \label{sec:summary}
 
-This thesis presented the first systematic three-way comparison of differentiation strategies in Physics-Informed Neural Networks applied to the Allen-Cahn phase-field equation. The key findings are:
+This thesis set out to answer a concrete question that the PINN literature had largely left implicit: on a stiff, nonlinear phase-field problem, how much accuracy does it cost to compute spatial derivatives by finite differences rather than exactly, and is that cost something training can overcome? The answer, established through a controlled three-way comparison on the Allen--Cahn equation, is that the cost is large, predictable, and structural.
 
-\begin{enumerate}
-    \item \textbf{FD introduces irreducible error}: The Original CAN-PINN (FD) achieves a PDE residual $149\times$ worse than the Baseline PINN (AD) at $h = 1/256$, $\varepsilon = 0.01$. This matches the theoretical Taylor series prediction of $\approx 4 \times 10^{-3}$, confirming the error is mathematical, not a training failure.
+Four findings carry the argument. First, the finite-difference CAN-PINN converges to a PDE loss roughly $210$ times larger than the automatic-differentiation baseline at $h = 1/256$ and $\varepsilon = 0.01$, and this gap coincides almost exactly with the floor of $\approx 4 \times 10^{-3}$ predicted in advance by a Taylor-series argument. The agreement between an a-priori estimate and the measured training plateau shows that the deficit is mathematical, a property of the discretisation rather than of incomplete optimisation. Second, and as a direct corollary, exact differentiation is the right default when accuracy matters: the finite-difference method was indeed the faster to train, but its modest time saving buys a two-order-of-magnitude loss in how well the equation is satisfied, which is rarely a trade worth making. Third, the four enhancements applied on top of exact differentiation --- uncertainty weighting, adaptive sampling, a gradient penalty, and L-BFGS fine-tuning --- together improve the baseline PDE loss by about $43\%$, confirming that principled adaptive training still has room to give even when the differentiation is already exact.
 
-    \item \textbf{AD is essential for accuracy}: Automatic differentiation produces exact derivatives at machine precision and should be preferred for accuracy-critical applications. The computational overhead ($< 10\%$) does not justify the $149\times$ accuracy penalty of FD.
-
-    \item \textbf{Combined enhancements are effective}: The Enhanced Adaptive PINN achieves $43\%$ improvement over the Baseline PINN through uncertainty weighting, adaptive sampling, gradient penalty, and L-BFGS fine-tuning.
-
-    \item \textbf{Architecture limits accuracy for sharp interfaces}: Tanh-activated MLPs are $C^\infty$-smooth and cannot represent sharp Allen-Cahn interfaces, resulting in an irreducible $37\%$ $L^2$ error floor at $\varepsilon = 0.01$. This is a representational impossibility, not a training failure.
-\end{enumerate}
+The fourth finding is the one that most resists a simple headline. Both automatic-differentiation methods, despite their low PDE losses, plateau at a relative $L^2$ field error of roughly $37\%$ at $\varepsilon = 0.01$, falling to about $21\%$ at $\varepsilon = 0.05$. This ceiling is not a training failure but a representational one: a smooth Tanh network cannot reproduce a near-discontinuous interface, and the clean dependence of the plateau on interface sharpness is the signature that distinguishes such a limit from mere undertraining. Satisfying the equation better, it turns out, does not by itself reproduce the solution better once the architecture's ceiling is reached.
 
 \section{Contributions Revisited}
 \label{sec:contributions_revisited}
 
-The original contributions stated in Chapter~\ref{ch:introduction} have been fulfilled:
-
-\begin{itemize}
-    \item[$\checkmark$] Three-way comparison implemented and evaluated across four test cases
-    \item[$\checkmark$] FD error floor quantified theoretically ($h^2/12 \cdot \partial^4 u/\partial x^4$) and experimentally ($149\times$)
-    \item[$\checkmark$] Four enhancements evaluated, achieving $43\%$ collective improvement
-    \item[$\checkmark$] Tanh smoothness limitation identified and explained through $\varepsilon$-dependency analysis
-\end{itemize}
+Measured against the objectives set out in Chapter~\ref{ch:introduction}, the work has done what it promised. The three-way comparison of automatic-differentiation, finite-difference, and enhanced automatic-differentiation PINNs was implemented under a single fixed configuration and evaluated across four test cases spanning a range of interface sharpness. The finite-difference error was quantified on both fronts that were proposed --- analytically, through the truncation term $\tfrac{h^2}{12}\,\partial^4 u/\partial x^4$, and empirically, through the measured $210$-fold loss penalty that matches it. The four enhancements were evaluated and their collective $43\%$ improvement reported, with an honest acknowledgement that the experiments cannot apportion that gain among them. And the Tanh smoothness ceiling, which was not anticipated at the outset, was identified, explained, and corroborated through its $\varepsilon$-dependence. Taken together these constitute the original contribution the thesis was required to make: a clearly delineated, reproducible result on the relationship between differentiation strategy and accuracy in PINNs.
 
 \section{Future Work}
 \label{sec:future_work}
 
-Several promising directions emerge from this work:
+The most direct extension follows from the smoothness ceiling. If the obstacle to field accuracy is the smoothness of the network's function class, then enriching that class is the natural response, and Fourier feature embeddings~\cite{tancik2020fourier}, which inject high-frequency content that a plain Tanh network lacks, are the obvious candidate; testing whether they raise the $37\%$ plateau is the single most valuable next experiment. A complementary line of work would isolate the four enhancements through an incremental ablation, which the present study could not do, so that practitioners could be told not merely that the package helps but which parts of it carry the benefit on which kinds of problem.
 
-\begin{enumerate}
-    \item \textbf{Fourier feature networks}: Replacing Tanh with Fourier feature embeddings \cite{tancik2020fourier} could overcome the smoothness limitation for sharp-interface problems.
-
-    \item \textbf{Ablation study}: Isolating individual enhancement contributions would clarify which enhancements are most critical for practitioners.
-
-    \item \textbf{Extension to 2D/3D}: The three-way comparison methodology could be applied to higher-dimensional Allen-Cahn or Cahn-Hilliard equations.
-
-    \item \textbf{Neural operators}: Operator-learning approaches \cite{li2020fourier} may provide more efficient generalisations across $\varepsilon$ values.
-
-    \item \textbf{Publication}: The three-way comparison and FD error floor quantification represent a publishable contribution targeting \textit{Mathematics} (MDPI) or \textit{Journal of Computational Physics}.
-\end{enumerate}
+Beyond these, the comparison methodology itself transfers readily. Applying it to two- and three-dimensional Allen--Cahn or to the related Cahn--Hilliard equation would test whether the finite-difference floor and the representational ceiling behave as expected when the interface acquires its own geometry. Operator-learning approaches, which learn a mapping between function spaces rather than a single solution, offer a different route altogether and may generalise more gracefully across values of $\varepsilon$ than a network trained at one setting. Finally, the core result --- the quantified finite-difference floor together with the three-way comparison --- appears to the author to be of publishable interest, with a natural home in a computational-mathematics venue.
 
 \section{Concluding Remarks}
 \label{sec:concluding}
 
-The results of this thesis provide clear, quantitative guidance: \textit{use automatic differentiation in PINNs whenever accuracy matters}. The finite-difference approximation introduces a mathematical error floor that is incompatible with the high-accuracy objectives of physics-informed machine learning. The Enhanced Adaptive PINN demonstrates that further accuracy improvements are achievable through principled adaptive training strategies, even within the constraints of standard MLP architectures.
+The clearest practical message of this thesis is also its simplest: in physics-informed neural networks, compute derivatives exactly whenever accuracy is the goal. The finite-difference shortcut imposes a mathematical error floor that sits squarely at odds with the high-accuracy ambitions of the field, and on a sharp-interface problem that floor is severe. At the same time, the work is careful not to overstate what exact differentiation alone can deliver. The enhancements show that thoughtful adaptive training continues to pay off, but the smoothness ceiling shows that some limits lie deeper, in the very form of the network, and cannot be optimised away. Recognising which barriers are mathematical, which are architectural, and which are merely a matter of training is, in the end, what allows a practitioner to spend effort where it will actually help --- and providing that recognition, for one well-chosen problem, has been the purpose of this thesis.

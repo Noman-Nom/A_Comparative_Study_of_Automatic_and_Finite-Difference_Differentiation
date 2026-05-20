@@ -5,10 +5,9 @@ Reallocating 'name_of_file' (item size: 1) to 7 items.
 The style file: ieeetr.bst
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 Database file #1: references.bib
-Warning--I didn't find a database entry for "li2020fourier"
 You've used 20 entries,
             1876 wiz_defined-function locations,
-            574 strings with 6670 characters,
+            573 strings with 6657 characters,
 and the built_in function-call counts, 4056 in all, are:
 = -- 364
 > -- 181
@@ -47,4 +46,3 @@ warning$ -- 0
 while$ -- 33
 width$ -- 22
 write$ -- 173
-(There was 1 warning)

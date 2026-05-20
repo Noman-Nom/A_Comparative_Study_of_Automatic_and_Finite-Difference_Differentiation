@@ -9,7 +9,11 @@
 {\Large \textbf{[UNIVERSITY NAME]}}\\[0.5cm]
 {\large Department of [Department Name]}\\[2cm]
 
-\includegraphics[width=0.25\textwidth]{university_logo}\\[1.5cm]
+\IfFileExists{figures/university_logo.png}{%
+    \includegraphics[width=0.25\textwidth]{university_logo}\\[1.5cm]%
+}{%
+    \vspace*{1.5cm}% placeholder until university_logo.png is added to figures/
+}
 
 {\Huge \bfseries \color{myblue}
 Adaptive Physics-Informed Neural Networks with\\[0.3cm]

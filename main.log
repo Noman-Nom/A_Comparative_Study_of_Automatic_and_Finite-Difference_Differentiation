@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.21)  21 MAY 2026 02:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.21)  21 MAY 2026 02:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1084,22 +1084,7 @@ Package hyperref Info: Link coloring ON on input line 12.
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
- (preliminary/title_page.tex
-
-! LaTeX Error: File `university_logo' not found.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.12 ...ics[width=0.25\textwidth]{university_logo}
-                                                  \\[1.5cm]
-I could not locate the file with any of these extensions:
-.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[1
+ (preliminary/title_page.tex [1
 
 {C:/Users/Muhammad Noman/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/U
 sers/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}
@@ -1247,7 +1232,7 @@ Chapter 1.
 [2
 
 ]
-<figures/fig_ch1_allen_cahn_intro.png, id=443, 725.8317pt x 340.6326pt>
+<figures/fig_ch1_allen_cahn_intro.png, id=445, 725.8317pt x 340.6326pt>
 File: figures/fig_ch1_allen_cahn_intro.png Graphic file (type png)
 <use figures/fig_ch1_allen_cahn_intro.png>
 Package pdftex.def Info: figures/fig_ch1_allen_cahn_intro.png  used on input li
@@ -1377,7 +1362,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 Package natbib Warning: Author undefined for citation`rahman2023two' 
 (natbib)                on page 12 on input line 67.
 
-<figures/fig_ch2_innovation_flow.png, id=535, 742.4538pt x 311.0019pt>
+<figures/fig_ch2_innovation_flow.png, id=537, 742.4538pt x 311.0019pt>
 File: figures/fig_ch2_innovation_flow.png Graphic file (type png)
 <use figures/fig_ch2_innovation_flow.png>
 Package pdftex.def Info: figures/fig_ch2_innovation_flow.png  used on input lin
@@ -1418,7 +1403,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [15]
-<figures/fig_ch3_network_architecture.png, id=567, 630.4353pt x 306.6657pt>
+<figures/fig_ch3_network_architecture.png, id=569, 630.4353pt x 306.6657pt>
 File: figures/fig_ch3_network_architecture.png Graphic file (type png)
 <use figures/fig_ch3_network_architecture.png>
 Package pdftex.def Info: figures/fig_ch3_network_architecture.png  used on inpu
@@ -1439,7 +1424,7 @@ LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 8
 (C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<figures/fig_ch3_computational_graph.png, id=580, 1149.093pt x 715.473pt>
+<figures/fig_ch3_computational_graph.png, id=582, 1149.093pt x 715.473pt>
 File: figures/fig_ch3_computational_graph.png Graphic file (type png)
 <use figures/fig_ch3_computational_graph.png>
 Package pdftex.def Info: figures/fig_ch3_computational_graph.png  used on input
@@ -1454,7 +1439,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [17 <./figures/fig_ch3_computational_graph.png>]
-<figures/fig_ch3_derivatives_comparison.png, id=592, 1149.093pt x 428.3202pt>
+<figures/fig_ch3_derivatives_comparison.png, id=594, 1149.093pt x 428.3202pt>
 File: figures/fig_ch3_derivatives_comparison.png Graphic file (type png)
 <use figures/fig_ch3_derivatives_comparison.png>
 Package pdftex.def Info: figures/fig_ch3_derivatives_comparison.png  used on in
@@ -1481,7 +1466,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [19]
-<figures/fig_ch3_uncertainty_weights.png, id=617, 857.8449pt x 334.1283pt>
+<figures/fig_ch3_uncertainty_weights.png, id=619, 857.8449pt x 334.1283pt>
 File: figures/fig_ch3_uncertainty_weights.png Graphic file (type png)
 <use figures/fig_ch3_uncertainty_weights.png>
 Package pdftex.def Info: figures/fig_ch3_uncertainty_weights.png  used on input
@@ -1508,7 +1493,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [20 <./figures/fig_ch3_uncertainty_weights.png>]
-<figures/fig_ch3_training_real.png, id=632, 955.8912pt x 610.9224pt>
+<figures/fig_ch3_training_real.png, id=634, 955.8912pt x 610.9224pt>
 File: figures/fig_ch3_training_real.png Graphic file (type png)
 <use figures/fig_ch3_training_real.png>
 Package pdftex.def Info: figures/fig_ch3_training_real.png  used on input line 
@@ -1543,7 +1528,7 @@ Chapter 4.
 [24
 
 ]
-<figures/fig_ch4_results_three_way.png, id=662, 856.6404pt x 370.7451pt>
+<figures/fig_ch4_results_three_way.png, id=664, 856.6404pt x 370.7451pt>
 File: figures/fig_ch4_results_three_way.png Graphic file (type png)
 <use figures/fig_ch4_results_three_way.png>
 Package pdftex.def Info: figures/fig_ch4_results_three_way.png  used on input l
@@ -1562,7 +1547,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [25 <./figures/fig_ch4_results_three_way.png>]
-<figures/fig_ch3_cn_reference_solutions.png, id=673, 992.7489pt x 675.2427pt>
+<figures/fig_ch3_cn_reference_solutions.png, id=675, 992.7489pt x 675.2427pt>
 File: figures/fig_ch3_cn_reference_solutions.png Graphic file (type png)
 <use figures/fig_ch3_cn_reference_solutions.png>
 Package pdftex.def Info: figures/fig_ch3_cn_reference_solutions.png  used on in
@@ -1585,13 +1570,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [27 <./figures/fig_ch3_cn_reference_solutions.png>]
-<figures/fig_ch4_l2_error_real.png, id=687, 937.101pt x 429.5247pt>
+<figures/fig_ch4_l2_error_real.png, id=689, 937.101pt x 429.5247pt>
 File: figures/fig_ch4_l2_error_real.png Graphic file (type png)
 <use figures/fig_ch4_l2_error_real.png>
 Package pdftex.def Info: figures/fig_ch4_l2_error_real.png  used on input line 
 92.
 (pdftex.def)             Requested size: 384.1096pt x 176.05383pt.
-<figures/fig_ch4_tanh_limitation.png, id=688, 857.604pt x 370.986pt>
+<figures/fig_ch4_tanh_limitation.png, id=690, 857.604pt x 370.986pt>
 File: figures/fig_ch4_tanh_limitation.png Graphic file (type png)
 <use figures/fig_ch4_tanh_limitation.png>
 Package pdftex.def Info: figures/fig_ch4_tanh_limitation.png  used on input lin
@@ -1607,7 +1592,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [28 <./figures/fig_ch4_l2_error_real.png> <./figures/fig_ch4_tanh_limitation.pn
 g>]
-<figures/fig_ch4_solution_panels.png, id=697, 1292.1876pt x 1135.1208pt>
+<figures/fig_ch4_solution_panels.png, id=699, 1292.1876pt x 1135.1208pt>
 File: figures/fig_ch4_solution_panels.png Graphic file (type png)
 <use figures/fig_ch4_solution_panels.png>
 Package pdftex.def Info: figures/fig_ch4_solution_panels.png  used on input lin
@@ -1631,30 +1616,16 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [30]
 Chapter 5.
-
-LaTeX Warning: Reference `eq:floor_inequality' on page 31 undefined on input li
-ne 21.
-
-
-LaTeX Warning: Reference `eq:floor_inequality' on page 31 undefined on input li
-ne 21.
-
 [31
 
 ]
-
-LaTeX Warning: Reference `eq:ceiling' on page 32 undefined on input line 37.
-
-
-LaTeX Warning: Reference `fig:error_breakdown' on page 32 undefined on input li
-ne 37.
-
-<figures/fig_ch5_error_breakdown.png, id=716, 574.5465pt x 328.8285pt>
+<figures/fig_ch5_error_breakdown.png, id=722, 574.5465pt x 328.8285pt>
 File: figures/fig_ch5_error_breakdown.png Graphic file (type png)
 <use figures/fig_ch5_error_breakdown.png>
 Package pdftex.def Info: figures/fig_ch5_error_breakdown.png  used on input lin
 e 41.
 (pdftex.def)             Requested size: 384.1096pt x 219.83728pt.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1697,20 +1668,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [35]
 Chapter 6.
-
-Overfull \hbox (1.54259pt too wide) in paragraph at lines 17--18
-\T1/lmr/m/n/12 achieves $\OT1/lmr/m/n/12 43%$ \T1/lmr/m/n/12 im-prove-ment over
- the Base-line PINN through un-cer-tainty weight-
- []
-
 [36
 
 ]
-
-Package natbib Warning: Citation `li2020fourier' on page 37 undefined on input 
-line 46.
-
-) (appendices/appendix_a_code.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1718,13 +1678,21 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[37]
+[37]) (appendices/appendix_a_code.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[38]
 Appendix A.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 10.
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 11.
-[38
+[39
 
 ]
 
@@ -1734,7 +1702,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[39]) (appendices/appendix_b_data.tex
+[40]) (appendices/appendix_b_data.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1742,9 +1710,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[40]
+[41]
 Appendix B.
-) [41
+) [42
 
 ] (main.bbl
 
@@ -1754,12 +1722,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[42] [43
+[43] [44
 
 ])
-
-Package natbib Warning: There were undefined citations.
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1767,64 +1732,46 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[44] (main.aux)
+[45] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: 4752D7F40F7E584C312D60F378D7445A;11221
-(rerunfilecheck)             After:  EF24818184484436E673668ED3EABD2A;11274.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: EF24818184484436E673668ED3EABD2A;11274.
  ) 
 Here is how much of TeX's memory you used:
- 28015 strings out of 467871
- 509646 string characters out of 5413984
+ 27959 strings out of 467871
+ 508667 string characters out of 5413984
  1111274 words of memory out of 5000000
- 56069 multiletter control sequences out of 15000+600000
- 702274 words of font info for 92 fonts, out of 8000000 for 9000
+ 56030 multiletter control sequences out of 15000+600000
+ 694689 words of font info for 84 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  89i,16n,107p,1260b,2027s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{table.caption.26} has been referenced but does not 
-exist, replaced by a fixed one
-
-<C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
-bsy10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/pu
-blic/lm/lmbx12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts
-/type1/public/lm/lmbx8.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Muhammad Noman/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Muhammad Noman/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/Muhammad Noman/A
-ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Muhammad
- Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmib10.pfb><C:/User
-s/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb>
-<C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
-r6.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/publi
-c/lm/lmr8.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type
-1/public/lm/lmri12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/f
-onts/type1/public/lm/lmsy10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs
-/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Muhammad Noman/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Muhammad Noman/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Muhammad No
-man/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/Mu
-hammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/
-msam10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/p
-ublic/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (57 pages, 4591709 bytes).
+<C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmbsy10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/
+public/lm/lmbx12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/lm/lmbx8.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/Mi
+KTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Muhammad Noman/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Muhammad Noman/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/Muhammad Noman
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Muhamm
+ad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmib10.pfb><C:/Us
+ers/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pf
+b><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmr6.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/lm/lmr8.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/lm/lmri12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Muhammad Noman/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Muhammad Noman/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Muhammad Noman/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Muhammad 
+Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/
+Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbol
+s/msbm10.pfb>
+Output written on main.pdf (58 pages, 4585755 bytes).
 PDF statistics:
- 1042 PDF objects out of 1200 (max. 8388607)
- 288 named destinations out of 1000 (max. 500000)
+ 1035 PDF objects out of 1200 (max. 8388607)
+ 279 named destinations out of 1000 (max. 500000)
  590 words of extra memory for PDF output out of 10000 (max. 10000000)
 
