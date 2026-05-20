@@ -1,0 +1,177 @@
+% ============================================================
+% CHAPTER 3: METHODOLOGY
+% ============================================================
+\chapter{Methodology}
+\label{ch:methodology}
+
+\section{Problem Formulation}
+\label{sec:formulation}
+
+We consider the one-dimensional Allen-Cahn phase-field equation:
+\begin{equation}
+    \frac{\partial u}{\partial t} = \varepsilon \frac{\partial^2 u}{\partial x^2} + u - u^3, \quad (x,t) \in [0,1] \times [0,T]
+    \label{eq:allen_cahn_main}
+\end{equation}
+subject to:
+\begin{align}
+    u(x, 0) &= u_0(x), \quad x \in [0,1] \quad \text{(Initial Condition)} \\
+    u(0, t) &= u(1, t) = 0, \quad t \in [0,T] \quad \text{(Boundary Conditions)}
+\end{align}
+
+\subsection{Test Cases}
+\label{subsec:test_cases}
+
+Four test cases are evaluated:
+
+\begin{table}[H]
+\centering
+\caption{Test cases for numerical experiments}
+\label{tab:test_cases}
+\begin{tabular}{llll}
+\toprule
+\textbf{ID} & \textbf{Initial Condition} $u_0(x)$ & \textbf{$\varepsilon$} & \textbf{Interface Type} \\
+\midrule
+TC2-sin  & $\sin(\pi x)$ & $0.01$ & Sharp \\
+TC2-step & Step function & $0.01$ & Very Sharp \\
+TC3-sin  & $\sin(\pi x)$ & $0.01$ & Sharp \\
+TC3-sin  & $\sin(\pi x)$ & $0.05$ & Smooth \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reference Solution}
+\label{subsec:reference}
+
+Ground-truth solutions are computed using the Crank-Nicolson (CN) finite-difference scheme with spatial resolution $\Delta x = 1/256$ and time step $\Delta t = 10^{-4}$, achieving accuracy of $\mathcal{O}(10^{-7})$:
+\begin{equation}
+    \frac{u^{n+1}_j - u^n_j}{\Delta t} = \frac{\varepsilon}{2} \left( \delta_x^2 u^{n+1}_j + \delta_x^2 u^n_j \right) + u^n_j - (u^n_j)^3
+\end{equation}
+where $\delta_x^2$ denotes the second-order central-difference operator.
+
+\section{Network Architecture}
+\label{sec:architecture}
+
+All three methods share the same fully-connected neural network architecture:
+\begin{equation}
+    u_\theta : \mathbb{R}^2 \to \mathbb{R}, \quad (x,t) \mapsto u_\theta(x,t)
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{Input layer}: 2 neurons $(x, t)$
+    \item \textbf{Hidden layers}: $3 \times 50$ neurons with Tanh activation
+    \item \textbf{Output layer}: 1 neuron $u$
+    \item \textbf{Total parameters}: $5{,}301$
+    \item \textbf{Initialisation}: Xavier uniform
+\end{itemize}
+
+The Tanh activation function is chosen for its smooth differentiability, required for AD-based derivative computation.
+
+\section{Method 1: Baseline PINN}
+\label{sec:baseline_pinn}
+
+The Baseline PINN uses automatic differentiation for all derivatives. The PDE residual is:
+\begin{equation}
+    f_\text{AD}(x,t) = \frac{\partial u_\theta}{\partial t} - \varepsilon \frac{\partial^2 u_\theta}{\partial x^2} - u_\theta + u_\theta^3
+\end{equation}
+
+where $\partial u_\theta / \partial t$ and $\partial^2 u_\theta / \partial x^2$ are computed exactly via \texttt{torch.autograd.grad}. The total loss is:
+\begin{equation}
+    \mathcal{L}_\text{Baseline} = \mathcal{L}_\text{PDE} + \mathcal{L}_\text{IC} + \mathcal{L}_\text{BC}
+\end{equation}
+
+\section{Method 2: Original CAN-PINN}
+\label{sec:canpinn}
+
+The Original CAN-PINN \cite{gao2022canpinn} replaces the AD second derivative with a finite-difference approximation:
+\begin{equation}
+    \left.\frac{\partial^2 u_\theta}{\partial x^2}\right|_\text{FD} = \frac{u_\theta(x+h,t) - 2u_\theta(x,t) + u_\theta(x-h,t)}{h^2}
+\end{equation}
+
+By Taylor expansion:
+\begin{equation}
+    \left.\frac{\partial^2 u_\theta}{\partial x^2}\right|_\text{FD} = \frac{\partial^2 u_\theta}{\partial x^2} - \frac{h^2}{12}\frac{\partial^4 u_\theta}{\partial x^4} + \mathcal{O}(h^4)
+\end{equation}
+
+The truncation error $E_\text{FD} = \frac{h^2}{12}\frac{\partial^4 u}{\partial x^4}$ is \textbf{permanent} — it persists regardless of training duration.
+
+\subsection{Quantification of Error Floor}
+\label{subsec:error_floor}
+
+For the Allen-Cahn equation with $h = 1/256$ and $\varepsilon = 0.01$:
+\begin{align}
+    \left|\frac{\partial^4 u}{\partial x^4}\right| &\sim \mathcal{O}\!\left(\frac{1}{\varepsilon^2}\right) = \mathcal{O}(10^4) \\
+    E_\text{FD} &\approx \frac{(1/256)^2}{12} \times 10^4 \approx 4 \times 10^{-3}
+\end{align}
+
+This matches the experimental observation of $\mathcal{L}_\text{PDE}^\text{FD} = 4.37 \times 10^{-3}$.
+
+\section{Method 3: Enhanced Adaptive PINN}
+\label{sec:enhanced_pinn}
+
+The Enhanced Adaptive PINN retains exact AD derivatives and adds four adaptive enhancements.
+
+\subsection{Enhancement 1: Uncertainty-Weighted Loss}
+\label{subsec:uncertainty}
+
+Following \citet{kendall2018multi}, we introduce learnable log-variance parameters $\log \sigma_i^2$ for each loss component:
+\begin{equation}
+    \mathcal{L}_\text{UW} = \frac{1}{2\sigma_\text{PDE}^2}\mathcal{L}_\text{PDE} + \log\sigma_\text{PDE}^2 + \frac{1}{2\sigma_\text{IC}^2}\mathcal{L}_\text{IC} + \log\sigma_\text{IC}^2 + \frac{1}{2\sigma_\text{BC}^2}\mathcal{L}_\text{BC} + \log\sigma_\text{BC}^2
+\end{equation}
+
+The weights $w_i = \frac{1}{2\sigma_i^2} = \frac{1}{2}\exp(-\log\sigma_i^2)$ are updated jointly with the network parameters during training.
+
+\subsection{Enhancement 2: Residual-Based Adaptive Sampling}
+\label{subsec:adaptive_sampling}
+
+Every $N_\text{adapt} = 3{,}000$ training epochs, the $10\%$ of collocation points with the lowest PDE residual magnitude are replaced with new uniformly sampled points. This concentrates computational effort in high-residual regions where the PDE is poorly satisfied.
+
+\subsection{Enhancement 3: Gradient Penalty}
+\label{subsec:gradient_penalty}
+
+A spatial gradient penalty is added to suppress oscillations near sharp interfaces:
+\begin{equation}
+    \mathcal{L}_\text{GP} = \lambda \cdot \frac{1}{N_\text{PDE}} \sum_{k=1}^{N_\text{PDE}} \left(\frac{\partial u_\theta}{\partial x}(x_k, t_k)\right)^2
+\end{equation}
+with $\lambda = 10^{-5}$.
+
+\subsection{Enhancement 4: L-BFGS Fine-Tuning}
+\label{subsec:lbfgs}
+
+After $10{,}000$ Adam epochs, $1{,}000$ iterations of L-BFGS with strong Wolfe line search are applied. The two-stage total loss:
+\begin{equation}
+    \mathcal{L}_\text{total} = \mathcal{L}_\text{UW} + \mathcal{L}_\text{GP}
+\end{equation}
+
+\section{Training Configuration}
+\label{sec:training}
+
+\begin{table}[H]
+\centering
+\caption{Training hyperparameters}
+\label{tab:hyperparams}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\midrule
+Collocation points & $20{,}000$ & PDE training points \\
+IC points & $1{,}000$ & Initial condition points \\
+BC points & $200$ & Boundary condition points \\
+Adam learning rate & $0.001$ & Initial learning rate \\
+Adam $\beta_1, \beta_2$ & $0.9, 0.999$ & Moment decay rates \\
+Adam epochs & $10{,}000$ & First-stage training \\
+L-BFGS iterations & $1{,}000$ & Second-stage (Enhanced only) \\
+Adaptive sampling interval & $3{,}000$ epochs & Resampling frequency \\
+Replace ratio & $10\%$ & Fraction of points replaced \\
+Gradient penalty $\lambda$ & $10^{-5}$ & Regularisation strength \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Evaluation Metrics}
+\label{sec:metrics}
+
+\begin{align}
+    L^2_\text{rel} &= \frac{\|u_\theta - u_\text{ref}\|_2}{\|u_\text{ref}\|_2} \\
+    L^\infty &= \max_{i,j} |u_\theta(x_i, t_j) - u_\text{ref}(x_i, t_j)| \\
+    \mathcal{L}_\text{PDE} &= \frac{1}{N}\sum_{k=1}^N f(x_k, t_k)^2
+\end{align}

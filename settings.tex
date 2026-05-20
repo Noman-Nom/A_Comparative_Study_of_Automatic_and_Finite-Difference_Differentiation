@@ -1,0 +1,96 @@
+% ============================================================
+% THESIS SETTINGS & PACKAGES
+% ============================================================
+
+% ── Page geometry ───────────────────────────────────────────
+\usepackage[
+    top=25mm, bottom=25mm,
+    left=35mm, right=25mm
+]{geometry}
+
+% ── Font & encoding ─────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+% ── Mathematics ─────────────────────────────────────────────
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{bm}          % bold math
+\usepackage{mathtools}
+
+% ── Graphics & figures ──────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{tikz}
+\graphicspath{{figures/}}
+
+% ── Tables ──────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+
+% ── Colours ─────────────────────────────────────────────────
+\usepackage[dvipsnames]{xcolor}
+\definecolor{myblue}{RGB}{0, 70, 127}
+
+% ── Code listings ───────────────────────────────────────────
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    language=Python,
+    keywordstyle=\color{myblue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{red!70!black},
+    numbers=left, numberstyle=\tiny\color{gray},
+    numbersep=5pt
+}
+
+% ── Hyperlinks ──────────────────────────────────────────────
+\usepackage[
+    colorlinks=true,
+    linkcolor=myblue,
+    citecolor=myblue,
+    urlcolor=myblue
+]{hyperref}
+
+% ── Line spacing ────────────────────────────────────────────
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Headers & footers ───────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Chapter style ───────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{myblue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+% ── Algorithms ──────────────────────────────────────────────
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% ── Custom commands ─────────────────────────────────────────
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\pderr}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdderr}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{remark}{Remark}[chapter]

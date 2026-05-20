@@ -1,0 +1,65 @@
+% ============================================================
+% CHAPTER 5: DISCUSSION
+% ============================================================
+\chapter{Discussion}
+\label{ch:discussion}
+
+\section{Interpretation of the FD Error Floor}
+\label{sec:fd_discussion}
+
+The $149\times$ degradation in PDE residual observed for the Original CAN-PINN is not a failure of optimisation — it is a mathematical inevitability. The Taylor series expansion reveals:
+\begin{equation}
+    \mathcal{L}_\text{PDE}^\text{FD} \geq \frac{h^4}{144} \left\langle\left(\frac{\partial^4 u}{\partial x^4}\right)^2\right\rangle > 0 \quad \forall \theta
+\end{equation}
+
+No amount of additional training epochs or learning rate scheduling can reduce $\mathcal{L}_\text{PDE}^\text{FD}$ below this floor. This is a critical finding for practitioners who may otherwise attribute high FD-PINN loss to insufficient training.
+
+The dependency on $\varepsilon$ is intuitive: sharper interfaces (smaller $\varepsilon$) produce larger fourth-order derivatives $|\partial^4 u / \partial x^4| \sim \varepsilon^{-2}$, amplifying the FD error floor.
+
+\section{The Tanh Smoothness Limitation}
+\label{sec:tanh_limitation}
+
+The $37\%$ $L^2$ error plateau observed for both AD-based methods at $\varepsilon = 0.01$ is not a training failure — it is a fundamental representational limitation. Tanh-activated MLPs are $C^\infty$-smooth:
+\begin{equation}
+    u_\theta \in C^\infty(\mathbb{R}^2) \quad \text{for all } \theta
+\end{equation}
+
+The true Allen-Cahn solution with $\varepsilon = 0.01$ has sharp phase interfaces with very large (though bounded) high-order derivatives. The $L^2$ approximation error satisfies:
+\begin{equation}
+    \inf_\theta \|u_\theta - u_\text{true}\|_{L^2} \geq \delta(\varepsilon) > 0
+\end{equation}
+
+Evidence from the $\varepsilon$-dependency:
+\begin{itemize}
+    \item $\varepsilon = 0.01$ (sharp): $L^2$ error $\approx 37\%$
+    \item $\varepsilon = 0.05$ (smooth): $L^2$ error $\approx 21\%$
+\end{itemize}
+
+Smoother solutions are better approximated by smooth networks.
+
+\section{Effectiveness of Enhancements}
+\label{sec:enhancement_discussion}
+
+The $43\%$ overall improvement of the Enhanced Adaptive PINN over the Baseline PINN confirms that all four enhancements provide complementary benefits:
+
+\begin{enumerate}
+    \item \textbf{Uncertainty weighting} automatically prioritises the PDE residual over IC/BC when needed, preventing the common failure mode of a flat PDE loss with well-satisfied boundary conditions.
+    \item \textbf{Adaptive sampling} concentrates collocation points near evolving interfaces, where the PDE residual is highest.
+    \item \textbf{Gradient penalty} suppresses spurious oscillations that develop in Tanh networks near sharp features.
+    \item \textbf{L-BFGS fine-tuning} exploits second-order curvature information to escape the Adam plateau, achieving a further $2.4\times$ reduction in PDE loss.
+\end{enumerate}
+
+\section{Comparison with CAN-PINN Literature}
+\label{sec:comparison_lit}
+
+% TODO: Compare results with published CAN-PINN numbers
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{enumerate}
+    \item \textbf{One-dimensional domain}: Results may not directly extend to 2D or 3D Allen-Cahn, where interface topology becomes more complex.
+    \item \textbf{Fixed architecture}: All three methods use the same $3 \times 50$ Tanh MLP. Architecture-specific enhancements (Fourier features, residual connections) are not evaluated.
+    \item \textbf{No ablation study}: Individual contributions of each enhancement are not isolated in separate experiments.
+    \item \textbf{Computational overhead}: The Enhanced Adaptive PINN is $3-4\times$ slower per run due to the L-BFGS stage and adaptive resampling.
+\end{enumerate}

@@ -1,0 +1,24 @@
+% ============================================================
+% ABSTRACT
+% ============================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Physics-Informed Neural Networks (PINNs) have emerged as a powerful framework for solving partial differential equations (PDEs) by embedding physical constraints directly into the neural network training process. However, the choice of differentiation method — automatic differentiation (AD) versus finite-difference (FD) approximations — critically affects solution accuracy, yet remains underexplored in the literature.
+
+This thesis presents a systematic three-way comparative study of three PINN variants applied to the Allen-Cahn phase-field equation:
+\begin{equation*}
+    \frac{\partial u}{\partial t} = \varepsilon \frac{\partial^2 u}{\partial x^2} + u - u^3, \quad x \in [0,1],\ t \in [0,T]
+\end{equation*}
+
+The three methods compared are: (1)~\textbf{Baseline PINN} using exact automatic differentiation; (2)~\textbf{Original CAN-PINN} (Gao et al., 2022) using finite-difference approximations for spatial derivatives; and (3)~\textbf{Enhanced Adaptive PINN} (this work), which retains exact AD while incorporating four adaptive enhancements: uncertainty-weighted multi-objective loss, residual-based adaptive collocation sampling, gradient penalty regularisation, and L-BFGS fine-tuning.
+
+Through rigorous Taylor series analysis, we prove that finite-difference approximations introduce an irreducible truncation error of $\mathcal{O}(h^2) \approx 4 \times 10^{-3}$ for the test configurations ($h = 1/256$, $\varepsilon = 0.01$), confirmed experimentally by a factor of $149\times$ degradation in PDE residual compared to the AD baseline. The Enhanced Adaptive PINN achieves a $43\%$ improvement over the baseline, attaining a PDE loss of $5.80 \times 10^{-6}$.
+
+We further identify a fundamental architectural limitation: Tanh-activated multilayer perceptrons are $C^\infty$-smooth and cannot represent the sharp phase interfaces characteristic of Allen-Cahn solutions at small $\varepsilon$, resulting in an irreducible $L^2$ error plateau of approximately $37\%$ at $\varepsilon = 0.01$.
+
+These findings provide quantitative guidance for PINN practitioners: AD is essential for accuracy-critical applications, and architectural choices must be matched to the regularity of the target solution.
+
+\vspace{1cm}
+\noindent\textbf{Keywords:} Physics-Informed Neural Networks, Allen-Cahn equation, Automatic Differentiation, Finite Differences, Uncertainty Weighting, Adaptive Sampling, Phase-Field equations.
+\newpage

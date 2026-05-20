@@ -1,0 +1,76 @@
+% ============================================================
+% CHAPTER 2: LITERATURE REVIEW
+% ============================================================
+\chapter{Literature Review}
+\label{ch:literature}
+
+\section{Physics-Informed Neural Networks}
+\label{sec:pinn_review}
+
+Physics-Informed Neural Networks were introduced by \citet{raissi2019physics} as a unified framework for solving forward and inverse problems governed by PDEs. The key insight is to encode physical laws as soft constraints in the neural network loss function. For a general PDE $\mathcal{N}[u] = f$ on domain $\Omega$ with boundary conditions, the total loss is:
+
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_\text{PDE} + \mathcal{L}_\text{IC} + \mathcal{L}_\text{BC}
+\end{equation}
+
+where each term is a mean-squared residual evaluated at a set of collocation points.
+
+% TODO: Expand with more PINN background, applications, limitations
+% Key papers to cite: Raissi 2019, Karniadakis 2021 review
+
+\section{The Allen-Cahn Equation}
+\label{sec:allen_cahn_review}
+
+The Allen-Cahn equation, originally proposed by \citet{allen1979microscopic}, models the motion of anti-phase boundaries in crystalline solids. It belongs to the class of phase-field equations that describe the time evolution of a continuous order parameter $u$ representing the local phase:
+
+\begin{equation}
+    \frac{\partial u}{\partial t} = \varepsilon \frac{\partial^2 u}{\partial x^2} + u - u^3
+\end{equation}
+
+The parameter $\varepsilon$ controls the interface width — smaller $\varepsilon$ produces sharper transitions between phases, which is physically relevant but numerically challenging.
+
+% TODO: Add more Allen-Cahn background, reference solutions, applications
+
+\section{Automatic Differentiation vs Finite Differences}
+\label{sec:ad_vs_fd}
+
+Automatic differentiation (AD) computes exact derivatives of composite functions through systematic application of the chain rule \cite{baydin2018automatic}. Modern deep learning frameworks (PyTorch, TensorFlow, JAX) implement reverse-mode AD, enabling exact gradient computation at the cost of maintaining a computational graph.
+
+In contrast, finite-difference methods approximate derivatives using function evaluations at nearby points. The central-difference approximation for the second derivative:
+\begin{equation}
+    \frac{\partial^2 u}{\partial x^2} \approx \frac{u(x+h) - 2u(x) + u(x-h)}{h^2}
+\end{equation}
+has truncation error $\frac{h^2}{12} \frac{\partial^4 u}{\partial x^4} + \mathcal{O}(h^4)$.
+
+\citet{krishnapriyan2024ad} demonstrated that AD is essential for accurate PINNs, while \citet{chiu2022can} provided rigorous error analysis for FD-based PINNs.
+
+\section{CAN-PINN}
+\label{sec:canpinn_review}
+
+The CAN-PINN method \cite{gao2022canpinn} proposed replacing AD with finite-difference approximations for spatial derivatives in the PINN framework, citing computational advantages. While the method achieves faster per-epoch training by avoiding the overhead of constructing the full computational graph, it introduces an $\mathcal{O}(h^2)$ truncation error that cannot be eliminated through training.
+
+\section{Uncertainty Weighting in Multi-Objective Learning}
+\label{sec:uncertainty_review}
+
+\citet{kendall2018multi} proposed learning task uncertainty to automatically balance multiple loss terms in multi-task learning. The key insight is to treat each task's weight as a learnable parameter $\sigma_i^2$:
+\begin{equation}
+    \mathcal{L}_\text{weighted} = \sum_i \frac{1}{2\sigma_i^2} \mathcal{L}_i + \log \sigma_i^2
+\end{equation}
+
+This approach has been adapted for PINNs by \citet{liu2023adaptive}, who showed that learnable loss weights improve convergence for multi-component PINN losses.
+
+\section{Adaptive Sampling Strategies}
+\label{sec:sampling_review}
+
+Uniform collocation sampling may be inefficient when the solution has localised features (e.g., sharp interfaces). \citet{han2022residual} proposed residual-based adaptive sampling, where collocation points are redistributed towards regions of high PDE residual. \citet{gao2023failure} extended this to failure-informed adaptive sampling, replacing low-residual points with new samples from high-residual regions.
+
+\section{Optimisation Methods for PINNs}
+\label{sec:optimisation_review}
+
+Most PINN implementations use first-order optimisers (Adam \cite{kingma2015adam}) due to their robustness to non-convex loss landscapes and large parameter counts. However, \citet{nocedal2006numerical} showed that quasi-Newton methods (L-BFGS) can achieve superlinear convergence near a minimum. \citet{rahman2023two} demonstrated that a two-stage strategy — Adam for global exploration followed by L-BFGS for local refinement — consistently improves PINN accuracy.
+
+\section{Summary}
+\label{sec:lit_summary}
+
+% TODO: Write 1 paragraph synthesis of the literature, identifying the gap this thesis fills
+\textit{[Summary paragraph: identify the gap — no prior work quantifies the FD vs AD error for Allen-Cahn PINNs, nor combines all four enhancements in a systematic comparison.]}

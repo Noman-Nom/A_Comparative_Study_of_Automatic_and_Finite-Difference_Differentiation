@@ -1,0 +1,59 @@
+% ============================================================
+% APPENDIX B: SUPPLEMENTARY DATA
+% ============================================================
+\chapter{Supplementary Data}
+\label{app:data}
+
+\section{Full Results Tables}
+\label{app:full_results}
+
+\begin{table}[H]
+\centering
+\caption{Complete results across all four test cases}
+\label{tab:full_results}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Test Case} & \textbf{Method} & $\mathcal{L}_\text{PDE}$ & $L^\infty$ & $L^2_\text{rel}$ \\
+\midrule
+TC2 sin $\varepsilon=0.01$ & Baseline PINN & $2.94 \times 10^{-5}$ & $0.082$ & $0.31$ \\
+                            & CAN-PINN (FD) & $4.37 \times 10^{-3}$ & $0.156$ & $0.37$ \\
+                            & Enhanced PINN & $5.80 \times 10^{-6}$ & $0.074$ & $0.28$ \\
+\midrule
+TC2 step $\varepsilon=0.01$ & Baseline PINN & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+                             & CAN-PINN (FD) & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+                             & Enhanced PINN & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+\midrule
+TC3 sin $\varepsilon=0.01$  & Baseline PINN & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+                             & CAN-PINN (FD) & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+                             & Enhanced PINN & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+\midrule
+TC3 sin $\varepsilon=0.05$  & Baseline PINN & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+                             & CAN-PINN (FD) & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+                             & Enhanced PINN & \textit{[value]} & \textit{[value]} & \textit{[value]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hardware and Software Environment}
+\label{app:environment}
+
+\begin{table}[H]
+\centering
+\caption{Computational environment}
+\label{tab:environment}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Operating System & Windows 11 Pro \\
+Python Version   & 3.10 \\
+PyTorch Version  & [version] \\
+GPU              & [GPU model, VRAM] \\
+CPU              & [CPU model] \\
+RAM              & [amount] GB \\
+Training time (Baseline) & $\approx 210$ seconds \\
+Training time (CAN-PINN) & $\approx 167$ seconds \\
+Training time (Enhanced) & $\approx 572$ seconds \\
+\bottomrule
+\end{tabular}
+\end{table}
