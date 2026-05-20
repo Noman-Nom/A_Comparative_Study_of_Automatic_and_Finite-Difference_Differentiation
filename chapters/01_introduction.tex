@@ -7,63 +7,70 @@
 \section{Background and Motivation}
 \label{sec:background}
 
-Partial differential equations (PDEs) govern the behaviour of physical systems across science and engineering, from fluid dynamics and heat transfer to materials phase transitions and biological pattern formation. Traditional numerical solvers — finite element, finite difference, and spectral methods — have been the workhorses of computational science for decades. However, they suffer from the curse of dimensionality and require fine discretisation grids to resolve sharp features, leading to prohibitive computational costs for high-dimensional or multi-scale problems.
+Much of what we understand about the physical world is written in the language of partial differential equations. Heat spreading through a metal bar, the swirl of a turbulent fluid, the slow rearrangement of atoms as an alloy cools and separates into distinct phases --- all of these are described by relationships between a quantity and its rates of change in space and time. For most of the twentieth century, the only practical way to extract predictions from these equations was to discretise them: to chop the continuous domain into a mesh of points or cells, approximate the derivatives on that mesh, and solve the resulting algebraic system. Finite element, finite difference, and spectral methods, refined over decades, remain extraordinarily effective at this task and underpin a vast amount of modern engineering.
 
-Physics-Informed Neural Networks (PINNs) \cite{raissi2019physics} have emerged as a mesh-free alternative that encodes the governing PDE directly into the loss function of a neural network. The network simultaneously satisfies the boundary conditions, initial conditions, and the PDE residual at a set of collocation points, removing the need for explicit discretisation. PINNs have demonstrated success across a wide range of problems including fluid mechanics, quantum mechanics, and materials science.
+Their success, however, comes with well-known costs. A mesh fine enough to resolve a sharp feature in one part of the domain wastes effort everywhere the solution is smooth, and the number of grid points required grows quickly --- often prohibitively --- as the dimension of the problem increases. Problems that combine several length scales, or that must be solved repeatedly for many different parameter values, push classical solvers to their limits. It is against this backdrop that machine learning approaches to differential equations have attracted serious attention over the last few years.
 
-The \textbf{Allen-Cahn equation}:
+Physics-Informed Neural Networks, introduced in their modern form by Raissi, Perdikaris, and Karniadakis~\cite{raissi2019physics}, take a markedly different view. Rather than discretising the domain and solving for values at fixed nodes, a PINN represents the solution itself as a neural network, a smooth function $u_\theta(x,t)$ parameterised by weights $\theta$. The governing equation is not solved in the traditional sense; instead it is folded directly into the network's loss function. Wherever the network fails to satisfy the PDE, the boundary conditions, or the initial data, it incurs a penalty, and training drives those penalties down. Because derivatives of the network can be computed analytically through automatic differentiation, no mesh is ever required. This mesh-free quality is appealing precisely where classical methods struggle: in high dimensions, on irregular domains, and in inverse problems where part of the equation is itself unknown. Since 2019 the approach has been applied across fluid mechanics, quantum systems, and materials science, and the literature has grown rapidly.
+
+For all this momentum, PINNs are not a finished technology. They can be slow and delicate to train, their accuracy is uneven across problems, and a number of design choices that look innocuous can have a decisive effect on the final result. One such choice sits at the heart of this thesis.
+
+\section{The Allen--Cahn Equation}
+\label{sec:allen_cahn}
+
+The model problem studied throughout this work is the Allen--Cahn equation,
 \begin{equation}
-    \frac{\partial u}{\partial t} = \varepsilon \frac{\partial^2 u}{\partial x^2} + u - u^3, \quad x \in [0,1],\ t \in [0,T]
+    \pderr{u}{t} = \varepsilon \, \pdderr{u}{x} + u - u^3,
+    \qquad x \in [0,1], \ t \in [0,T],
     \label{eq:allen_cahn}
 \end{equation}
-models phase-field transitions in materials, where the parameter $\varepsilon > 0$ controls the interface width between two phases. For small $\varepsilon$ (e.g., $\varepsilon = 0.01$), the solution develops sharp interfaces that are challenging for both traditional and neural network solvers.
+first proposed by Allen and Cahn in 1979 to describe how the boundary between two ordered phases of an alloy moves over time~\cite{allen1979microscopic}. The unknown $u(x,t)$ is an order parameter: values near $+1$ and $-1$ correspond to the two distinct phases, and the region where $u$ passes between them represents the interface separating them. The reaction term $u - u^3$ derives from a double-well potential whose two minima sit at $\pm 1$, so the dynamics continually push the solution toward one phase or the other while penalising the intermediate states. The diffusion term $\varepsilon\,\partial^2 u/\partial x^2$ smooths the field and sets the width of the interface.
+
+The parameter $\varepsilon > 0$ is what makes the equation interesting, and difficult. It controls how sharply the two phases are separated: a large $\varepsilon$ produces a broad, gentle transition, while a small $\varepsilon$ squeezes the interface into a thin layer across which $u$ swings almost discontinuously from one phase to the other. Figure~\ref{fig:ac_intro} illustrates this behaviour together with the underlying potential and the time evolution of a representative initial condition. As $\varepsilon$ shrinks toward values such as $0.01$, the solution develops interfaces so steep that they strain any method which represents the field on a fixed resolution --- and, as this thesis will show, they also expose a limitation in how the field is represented by a smooth neural network.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig_ch1_allen_cahn_intro.png}
+    \caption[Allen--Cahn equation overview]{The Allen--Cahn equation at a glance. \textbf{Left:} time evolution of the order parameter, showing the two phases separating across a moving interface. \textbf{Centre:} the effect of $\varepsilon$ on interface width --- smaller values produce sharper transitions. \textbf{Right:} the double-well potential $\tfrac14(u^2-1)^2$ whose minima at $u = \pm 1$ define the two stable phases.}
+    \label{fig:ac_intro}
+\end{figure}
+
+The nonlinear cubic term rules out a closed-form solution in all but trivial cases, which is exactly why a high-quality numerical reference is needed to judge any approximate method. It also makes Allen--Cahn a natural and widely used benchmark for neural PDE solvers: it is simple enough to state in one line, yet rich enough to expose the failure modes that matter in practice. The same sharp-interface behaviour that challenges classical solvers turns out to be an unusually revealing test of where a PINN's accuracy comes from --- and where it runs out.
 
 \section{Problem Statement}
 \label{sec:problem}
 
-A critical but underexplored question in the PINN literature is: \textit{how does the choice of differentiation method affect accuracy?} Two approaches exist:
+When a PINN evaluates how well it satisfies a PDE, it must compute the spatial derivatives that appear in that equation. For Allen--Cahn this means the second derivative $\partial^2 u/\partial x^2$. There are two distinct ways to obtain it, and the difference between them is the central concern of this thesis.
 
-\begin{enumerate}
-    \item \textbf{Automatic Differentiation (AD)}: Computes exact gradients through the computational graph at machine precision ($\mathcal{O}(10^{-16})$ error).
-    \item \textbf{Finite Differences (FD)}: Approximates derivatives via Taylor series expansion, introducing a truncation error of $\mathcal{O}(h^2)$.
-\end{enumerate}
+The first is automatic differentiation (AD). Because the network is a composition of differentiable operations, the chain rule can be applied through its computational graph to yield derivatives that are exact up to floating-point round-off, on the order of $10^{-16}$~\cite{baydin2018automatic}. The second is finite differences (FD), in which the derivative is approximated from nearby function evaluations through a Taylor expansion, for example by the three-point stencil $[u(x+h) - 2u(x) + u(x-h)]/h^2$. This approximation is convenient and, in some settings, computationally attractive, but it is not exact: it carries a truncation error of order $h^2$ that depends on the fourth derivative of the solution.
 
-The CAN-PINN method \cite{gao2022canpinn} proposed using FD for spatial derivatives, claiming computational advantages. However, the accuracy trade-off has not been rigorously quantified for nonlinear phase-field problems.
+This second route is the basis of the CAN-PINN family of methods~\cite{chiu2022can, gao2022canpinn}, which replace automatic differentiation of the spatial derivatives with a finite-difference stencil and report efficiency benefits as a result. What has received much less scrutiny is the price paid in accuracy. For a smooth, gently varying solution the truncation error may be negligible. But the Allen--Cahn equation in the sharp-interface regime is precisely the case where the solution is \emph{not} gently varying --- its higher derivatives become large exactly where the interface is steep --- and there the finite-difference error has the most room to do damage. The question this thesis sets out to answer is therefore concrete: \textit{how much accuracy does the finite-difference shortcut actually cost on a stiff, nonlinear phase-field problem, and is that cost something training can overcome or something baked into the method itself?}
+
+A second, related question follows naturally. If exact differentiation is retained, what else can be done to push a PINN's accuracy higher? A number of enhancements have been proposed independently in the literature --- learnable loss weighting, adaptive collocation, smoothness regularisation, and second-order fine-tuning --- but their combined effect on a single demanding problem has not been characterised. This thesis examines both questions side by side.
 
 \section{Research Objectives}
 \label{sec:objectives}
 
-This thesis addresses the following research objectives:
+The work is organised around five objectives. The first is to implement, under a single consistent experimental framework, three variants of the PINN for the Allen--Cahn equation: a baseline that computes all derivatives by automatic differentiation, an original CAN-PINN that uses a finite-difference stencil for the spatial derivative, and an enhanced variant that retains exact differentiation while adding four targeted improvements. Holding the network architecture, data, and training budget fixed across all three is what makes the comparison meaningful.
 
-\begin{enumerate}
-    \item Develop and implement three PINN variants for the Allen-Cahn equation: Baseline PINN (AD), Original CAN-PINN (FD), and Enhanced Adaptive PINN (AD + enhancements).
-    \item Quantify the error introduced by finite-difference approximations through Taylor series analysis and empirical validation.
-    \item Evaluate four adaptive enhancements: uncertainty-weighted loss, residual-based adaptive sampling, gradient penalty, and L-BFGS fine-tuning.
-    \item Identify architectural limitations of standard Tanh-MLP networks for sharp-interface problems.
-    \item Provide evidence-based guidelines for PINN practitioners.
-\end{enumerate}
+The second objective is to quantify the error introduced by the finite-difference approximation, not merely to observe that it exists. This is pursued on two fronts: a Taylor-series analysis that predicts the size of the truncation error as a function of the stencil width and the interface sharpness, and an empirical measurement that tests whether the predicted floor actually appears in training. The third objective is to evaluate the four enhancements --- uncertainty-weighted loss balancing, residual-based adaptive sampling, a gradient penalty, and L-BFGS fine-tuning --- and to report honestly where they help and where they do not.
+
+The fourth objective is to characterise a limitation that emerges from the experiments themselves rather than from the choice of differentiation: the tendency of a smooth Tanh network to plateau at a non-trivial error when asked to represent a near-discontinuous interface. The fifth and final objective is to distil all of this into practical guidance, so that a practitioner choosing how to build a PINN for a stiff PDE can make that choice on the basis of evidence rather than convention.
 
 \section{Novel Contributions}
 \label{sec:contributions}
 
-The primary novel contributions of this thesis are:
+The principal contribution of this thesis is a controlled, three-way comparison of automatic-differentiation, finite-difference, and enhanced automatic-differentiation PINNs on the Allen--Cahn equation. To the author's knowledge this specific comparison, with all other factors held constant, has not previously been reported, and it directly addresses the requirement for a clearly delineated original result.
 
-\begin{enumerate}
-    \item \textbf{Three-way quantitative comparison}: The first systematic comparison of AD-based, FD-based, and enhanced AD-based PINNs for the Allen-Cahn equation.
-    \item \textbf{Error floor quantification}: Mathematical proof and experimental validation that FD approximations introduce an irreducible error floor of $\approx 4 \times 10^{-3}$ ($149\times$ worse than AD) at $h = 1/256$, $\varepsilon = 0.01$.
-    \item \textbf{Enhanced Adaptive PINN}: A combination of four proven enhancements achieving $43\%$ improvement over the AD baseline.
-    \item \textbf{Architectural limitation analysis}: Theoretical explanation and experimental confirmation of the $37\%$ $L^2$ error plateau for Tanh networks at $\varepsilon = 0.01$.
-\end{enumerate}
+From that comparison three more specific findings follow. First, the thesis establishes --- by Taylor-series argument and confirms by experiment --- that the finite-difference approach introduces an irreducible error floor that training cannot remove. At a stencil width of $h = 1/256$ and $\varepsilon = 0.01$ this floor sits at roughly $4 \times 10^{-3}$ in the PDE residual, around two orders of magnitude above what exact differentiation achieves under identical conditions. The point is not simply that one method scores better, but that the gap is structural: it is a property of the discretisation, not of the optimiser or the training schedule.
+
+Second, the combination of four independently proposed enhancements, applied on top of exact differentiation, is shown to improve on the already-strong automatic-differentiation baseline by a meaningful margin on the sharp-interface test case. Each enhancement is grounded in prior work, but their integration into a single coherent method --- and the accompanying account of which of them carry the improvement --- is, as far as the author is aware, new for this problem.
+
+Third, and offered in the spirit of an honest negative result as much as a positive one, the thesis identifies and explains a representational ceiling. A Tanh multilayer perceptron is infinitely smooth, whereas the Allen--Cahn solution at small $\varepsilon$ approaches a near-discontinuity; no choice of weights can close that gap entirely, and the relative $L^2$ error consequently plateaus. Crucially, the size of the plateau is shown to depend on $\varepsilon$ in the way the explanation predicts, which distinguishes a genuine architectural limitation from a mere failure to train. Recognising this ceiling points clearly toward the kind of remedy --- richer input representations such as Fourier features --- that future work would need to pursue.
 
 \section{Thesis Organisation}
 \label{sec:organisation}
 
-The remainder of this thesis is organised as follows:
+The remainder of the thesis follows the natural arc of the investigation. Chapter~\ref{ch:literature} surveys the relevant literature: the development of PINNs, the role of the Allen--Cahn equation as a benchmark, the CAN-PINN methods that motivate the central comparison, and the body of work behind each of the four enhancements. Chapter~\ref{ch:methodology} sets out the mathematics and the implementation in detail --- the network architecture, the loss formulations for all three methods, the Crank--Nicolson reference solver used as ground truth, and the two-stage training procedure --- so that the experiments can be reproduced.
 
-\begin{itemize}
-    \item \textbf{Chapter~\ref{ch:literature}} reviews related work on PINNs, the Allen-Cahn equation, and adaptive training strategies.
-    \item \textbf{Chapter~\ref{ch:methodology}} describes the mathematical formulation, network architecture, and training methodology for all three methods.
-    \item \textbf{Chapter~\ref{ch:results}} presents experimental results across four test cases.
-    \item \textbf{Chapter~\ref{ch:discussion}} interprets the results, discusses limitations, and analyses the error floor phenomenon.
-    \item \textbf{Chapter~\ref{ch:conclusion}} summarises findings and outlines future research directions.
-\end{itemize}
+Chapter~\ref{ch:results} presents the experimental findings across the test cases, including the three-way comparison, the reference solutions, and the error analysis. Chapter~\ref{ch:discussion} interprets those findings, gives the full account of the finite-difference error floor and the Tanh representational ceiling, and is candid about the limitations of the study. Chapter~\ref{ch:conclusion} draws the threads together and sets out the directions in which the work could most usefully be extended.
