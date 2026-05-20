@@ -1,0 +1,15 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Allen--Cahn equation overview}}{4}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Progression of methods}}{12}{figure.caption.11}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Three-way comparison of PDE residual (left), $L^2$ error (centre), and training time (right) for all methods. The FD error floor is clearly visible — CAN-PINN cannot train below $\approx 4 \times 10^{-3}$.}}{18}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Crank-Nicolson reference solutions for all four test cases. Sharp interfaces ($\varepsilon = 0.01$) are visible in TC2 and TC3 cases.}}{19}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces $L^2$ and $L^\infty $ error bars for all test cases. Both Baseline PINN and Enhanced Adaptive PINN plateau at $\approx 37\%$ $L^2$ error for $\varepsilon = 0.01$ — consistent with the Tanh smoothness limitation.}}{19}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Full solution comparison: (1) CN Reference, (2) Baseline PINN prediction, (3) Enhanced Adaptive PINN prediction, (4) absolute difference.}}{19}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Training loss curves for Stage 1 (Adam) and Stage 2 (L-BFGS, Enhanced only). L-BFGS reduces PDE loss from $1.40 \times 10^{-5}$ to $5.80 \times 10^{-6}$ (a $2.4\times $ reduction) in 1,000 iterations.}}{19}{figure.caption.19}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

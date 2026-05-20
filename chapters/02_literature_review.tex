@@ -4,73 +4,78 @@
 \chapter{Literature Review}
 \label{ch:literature}
 
+This chapter situates the thesis within the body of work it builds on. It begins with the development of physics-informed neural networks and the place the Allen--Cahn equation has come to occupy as a benchmark for them. It then turns to the question that motivates the central experiment of this work --- how spatial derivatives are computed inside a PINN --- and to the CAN-PINN methods that take the finite-difference route. The final sections review the four enhancements that the proposed method combines, each of which has an independent literature of its own, and close by identifying the gap that the thesis sets out to fill.
+
 \section{Physics-Informed Neural Networks}
 \label{sec:pinn_review}
 
-Physics-Informed Neural Networks were introduced by \citet{raissi2019physics} as a unified framework for solving forward and inverse problems governed by PDEs. The key insight is to encode physical laws as soft constraints in the neural network loss function. For a general PDE $\mathcal{N}[u] = f$ on domain $\Omega$ with boundary conditions, the total loss is:
-
+The modern formulation of physics-informed neural networks is due to \citet{raissi2019physics}, who proposed treating a neural network as an approximation to the solution of a differential equation and enforcing the governing physics through the training objective rather than through a discretised solver. For a partial differential equation written abstractly as $\mathcal{N}[u] = f$ on a domain $\Omega$, subject to initial and boundary conditions, the network $u_\theta$ is trained to minimise a composite loss
 \begin{equation}
-    \mathcal{L} = \mathcal{L}_\text{PDE} + \mathcal{L}_\text{IC} + \mathcal{L}_\text{BC}
+    \mathcal{L} = \mathcal{L}_\text{PDE} + \mathcal{L}_\text{IC} + \mathcal{L}_\text{BC},
+    \label{eq:pinn_loss_generic}
 \end{equation}
+in which each term is a mean-squared residual measured at a finite set of sampled points. The PDE term penalises violations of the equation in the interior of the domain; the remaining terms anchor the solution to the prescribed data. The appeal of this construction is that it requires no mesh, generalises naturally to high dimensions, and accommodates inverse problems --- in which unknown coefficients of the equation are recovered from data --- with essentially no change to the framework.
 
-where each term is a mean-squared residual evaluated at a set of collocation points.
+The years following the original paper saw rapid uptake across disciplines, and the review by Karniadakis and colleagues consolidated the field under the broader heading of physics-informed machine learning. Alongside the successes came a clearer understanding of the difficulties. PINNs can be slow to train, sensitive to the relative scaling of the terms in~\eqref{eq:pinn_loss_generic}, and prone to converging on trivial or inaccurate solutions when the underlying problem is stiff. A recurring theme in the subsequent literature, and one that runs through this thesis, is that seemingly minor methodological choices --- how the loss terms are weighted, where collocation points are placed, which optimiser is used, and how derivatives are computed --- can matter as much as the network architecture itself.
 
-% TODO: Expand with more PINN background, applications, limitations
-% Key papers to cite: Raissi 2019, Karniadakis 2021 review
-
-\section{The Allen-Cahn Equation}
+\section{The Allen--Cahn Equation as a Benchmark}
 \label{sec:allen_cahn_review}
 
-The Allen-Cahn equation, originally proposed by \citet{allen1979microscopic}, models the motion of anti-phase boundaries in crystalline solids. It belongs to the class of phase-field equations that describe the time evolution of a continuous order parameter $u$ representing the local phase:
+The Allen--Cahn equation was introduced by \citet{allen1979microscopic} to describe the motion of anti-phase boundaries in crystalline solids, and it has since become a canonical member of the phase-field family. Its order parameter $u$ evolves under the competing influences of diffusion and a double-well reaction term, and the parameter $\varepsilon$ governs the width of the interface between phases. Small values of $\varepsilon$ correspond to thin, sharp interfaces; these are the physically interesting regime and, simultaneously, the numerically demanding one.
 
-\begin{equation}
-    \frac{\partial u}{\partial t} = \varepsilon \frac{\partial^2 u}{\partial x^2} + u - u^3
-\end{equation}
+Within scientific machine learning the equation has earned a particular role. \citet{e2018allen} examined deep-learning approaches to Allen--Cahn and related problems, and the equation has since recurred as a stress test for neural PDE solvers precisely because its sharp-interface solutions punish methods that cannot represent steep gradients. Work on phase-field problems more broadly~\cite{cai2021pinn_phase} has confirmed that the difficulty is not incidental: the same features that make these equations useful models of microstructure also make them unforgiving benchmarks. This combination --- a compact statement, a controllable difficulty knob in $\varepsilon$, and a well-understood physical meaning --- is what makes Allen--Cahn an appropriate vehicle for the comparison undertaken here.
 
-The parameter $\varepsilon$ controls the interface width — smaller $\varepsilon$ produces sharper transitions between phases, which is physically relevant but numerically challenging.
-
-% TODO: Add more Allen-Cahn background, reference solutions, applications
-
-\section{Automatic Differentiation vs Finite Differences}
+\section{Automatic Differentiation versus Finite Differences}
 \label{sec:ad_vs_fd}
 
-Automatic differentiation (AD) computes exact derivatives of composite functions through systematic application of the chain rule \cite{baydin2018automatic}. Modern deep learning frameworks (PyTorch, TensorFlow, JAX) implement reverse-mode AD, enabling exact gradient computation at the cost of maintaining a computational graph.
+The way a PINN evaluates the derivatives in its governing equation is not a mere implementation detail. Automatic differentiation computes the derivatives of a composite function by systematic application of the chain rule through the operations that define it~\cite{baydin2018automatic}. Modern deep-learning frameworks implement reverse-mode AD efficiently, and the derivatives it returns are exact up to floating-point round-off; the only cost is the memory and time needed to maintain the computational graph. For a PINN this means that the spatial derivatives entering the PDE residual can be obtained without any approximation error at all.
 
-In contrast, finite-difference methods approximate derivatives using function evaluations at nearby points. The central-difference approximation for the second derivative:
+Finite-difference approximation takes the opposite stance, estimating a derivative from function values at neighbouring points. The central-difference stencil for the second derivative,
 \begin{equation}
-    \frac{\partial^2 u}{\partial x^2} \approx \frac{u(x+h) - 2u(x) + u(x-h)}{h^2}
+    \pdderr{u}{x} \approx \frac{u(x+h) - 2u(x) + u(x-h)}{h^2},
+    \label{eq:central_diff}
 \end{equation}
-has truncation error $\frac{h^2}{12} \frac{\partial^4 u}{\partial x^4} + \mathcal{O}(h^4)$.
+carries a leading truncation error of $\tfrac{h^2}{12}\,\partial^4 u/\partial x^4 + \mathcal{O}(h^4)$. The dependence on the fourth derivative is the crucial point: where the solution is smooth this error is small, but where the interface is steep --- exactly the Allen--Cahn regime of interest --- the higher derivatives grow and the approximation degrades. \citet{krishnapriyan2024ad} argued forcefully that automatic differentiation is essential for accurate PINNs, while \citet{chiu2022can} provided a careful error analysis of finite-difference and coupled approaches. The present thesis can be read as an empirical test, on a deliberately stiff problem, of how large the gap implied by this analysis actually becomes in practice.
 
-\citet{krishnapriyan2024ad} demonstrated that AD is essential for accurate PINNs, while \citet{chiu2022can} provided rigorous error analysis for FD-based PINNs.
-
-\section{CAN-PINN}
+\section{The CAN-PINN Methods}
 \label{sec:canpinn_review}
 
-The CAN-PINN method \cite{gao2022canpinn} proposed replacing AD with finite-difference approximations for spatial derivatives in the PINN framework, citing computational advantages. While the method achieves faster per-epoch training by avoiding the overhead of constructing the full computational graph, it introduces an $\mathcal{O}(h^2)$ truncation error that cannot be eliminated through training.
+The methods that motivate the central comparison of this thesis are the CAN-PINN approaches~\cite{chiu2022can, gao2022canpinn}, which replace automatic differentiation of the spatial derivatives with finite-difference or coupled automatic--numerical stencils. The stated rationale is efficiency: avoiding the construction of higher-order derivative graphs can reduce the per-iteration cost of training, and the coupled formulation aims to retain some of the accuracy of AD while borrowing the speed of numerical stencils.
+
+The trade-off implied by~\eqref{eq:central_diff}, however, is intrinsic. Any purely finite-difference treatment of the spatial derivative inherits an $\mathcal{O}(h^2)$ truncation error that no amount of further training can remove, because the error lives in the discretisation rather than in the network weights. For smooth problems this may be an acceptable price. For a sharp-interface problem it is precisely the term most likely to dominate. One contribution of this thesis is to make that abstract trade-off concrete by measuring it directly. It also clarifies a point of terminology that proved important in the course of the work: a method that abandons the finite-difference stencil and computes its derivatives by exact automatic differentiation is no longer a CAN-PINN in any meaningful sense, since the defining numerical-differentiation ingredient has been removed. The enhanced method studied here is therefore named an \emph{Enhanced Adaptive PINN} rather than a hybrid CAN-PINN, to avoid claiming a lineage it does not have.
 
 \section{Uncertainty Weighting in Multi-Objective Learning}
 \label{sec:uncertainty_review}
 
-\citet{kendall2018multi} proposed learning task uncertainty to automatically balance multiple loss terms in multi-task learning. The key insight is to treat each task's weight as a learnable parameter $\sigma_i^2$:
+The composite loss in~\eqref{eq:pinn_loss_generic} is, in effect, a multi-objective problem, and the relative weighting of its terms strongly influences which constraints the network learns to respect. Fixing those weights by hand is both laborious and fragile. \citet{kendall2017uncertainties} and \citet{kendall2018multi} proposed, in the context of multi-task computer vision, treating each task's weight as a function of a learnable uncertainty parameter, so that the balance between objectives is discovered during training rather than imposed beforehand. The resulting objective takes the form
 \begin{equation}
-    \mathcal{L}_\text{weighted} = \sum_i \frac{1}{2\sigma_i^2} \mathcal{L}_i + \log \sigma_i^2
+    \mathcal{L}_\text{weighted} = \sum_i \frac{1}{2\sigma_i^2}\,\mathcal{L}_i + \log \sigma_i^2,
+    \label{eq:uncertainty_weighting}
 \end{equation}
-
-This approach has been adapted for PINNs by \citet{liu2023adaptive}, who showed that learnable loss weights improve convergence for multi-component PINN losses.
+in which a large learned uncertainty $\sigma_i^2$ down-weights a term while the accompanying logarithmic penalty prevents the trivial solution of inflating all uncertainties without bound. \citet{liu2023adaptive} adapted this idea to PINNs, showing that learnable loss weights improve convergence when several physically distinct residuals must be satisfied at once. This is the basis of the first of the four enhancements combined in the present work.
 
 \section{Adaptive Sampling Strategies}
 \label{sec:sampling_review}
 
-Uniform collocation sampling may be inefficient when the solution has localised features (e.g., sharp interfaces). \citet{han2022residual} proposed residual-based adaptive sampling, where collocation points are redistributed towards regions of high PDE residual. \citet{gao2023failure} extended this to failure-informed adaptive sampling, replacing low-residual points with new samples from high-residual regions.
+Where the collocation points are placed determines what the PINN actually optimises, and uniform sampling spends the same effort on smooth regions as on the difficult ones. When a solution has a localised feature such as a moving interface, this is wasteful. \citet{han2022residual} proposed redistributing collocation points toward regions of high PDE residual, on the reasoning that the residual is itself a signal of where the network is struggling. \citet{gao2023failure} developed this into a failure-informed scheme in which low-residual points are periodically discarded and replaced by new samples drawn from high-residual regions. The underlying principle has a longer history in the broader literature on adaptive quadrature and surrogate modelling~\cite{constantine2015adaptive}, where concentrating samples where a function varies most rapidly is a standard device. Residual-based adaptive sampling forms the second enhancement studied here.
 
-\section{Optimisation Methods for PINNs}
+\section{Regularisation and Optimisation}
 \label{sec:optimisation_review}
 
-Most PINN implementations use first-order optimisers (Adam \cite{kingma2015adam}) due to their robustness to non-convex loss landscapes and large parameter counts. However, \citet{nocedal2006numerical} showed that quasi-Newton methods (L-BFGS) can achieve superlinear convergence near a minimum. \citet{rahman2023two} demonstrated that a two-stage strategy — Adam for global exploration followed by L-BFGS for local refinement — consistently improves PINN accuracy.
+Two further ingredients complete the proposed method. The first is a smoothness regulariser. Near a sharp interface a PINN can develop spurious oscillations, and penalising the magnitude of the spatial gradient discourages this without distorting the solution where it is genuinely steep, provided the penalty weight is small. \citet{wang2023gradient} studied gradient-penalty regularisation for PINNs in exactly this spirit, and a lightly weighted gradient penalty is adopted here as the third enhancement.
 
-\section{Summary}
+The second concerns the optimiser. Most PINNs are trained with Adam~\cite{kingma2015adam}, a first-order method whose robustness to non-convex landscapes and large parameter counts makes it a sensible default for the global phase of training. First-order methods, however, tend to stall once they approach a minimum. Quasi-Newton methods such as L-BFGS exploit curvature information to achieve faster local convergence~\cite{nocedal2006numerical}, and \citet{rahman2023two} showed that a two-stage strategy --- Adam for broad exploration followed by L-BFGS for local refinement --- reliably improves PINN accuracy. Related studies of stochastic optimisation for PINNs~\cite{daw2022stochastic} reinforce the view that the choice of optimiser, and the schedule on which optimisers are switched, materially affects the final result. This two-stage procedure is the fourth and final enhancement.
+
+Figure~\ref{fig:innovation_flow} summarises how these threads come together, tracing the progression from the baseline PINN, through the finite-difference CAN-PINN, to the Enhanced Adaptive PINN that retains exact differentiation while layering the four enhancements on top.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig_ch2_innovation_flow.png}
+    \caption[Progression of methods]{The progression of methods compared in this thesis. The baseline PINN computes all derivatives by automatic differentiation; the original CAN-PINN substitutes a finite-difference stencil for the spatial derivative; the Enhanced Adaptive PINN restores exact differentiation and adds uncertainty weighting, adaptive sampling, a gradient penalty, and L-BFGS fine-tuning.}
+    \label{fig:innovation_flow}
+\end{figure}
+
+\section{Summary and Research Gap}
 \label{sec:lit_summary}
 
-% TODO: Write 1 paragraph synthesis of the literature, identifying the gap this thesis fills
-\textit{[Summary paragraph: identify the gap — no prior work quantifies the FD vs AD error for Allen-Cahn PINNs, nor combines all four enhancements in a systematic comparison.]}
+Taken together, the literature establishes three things relevant to this thesis. PINNs are a flexible, mesh-free framework whose accuracy is known to hinge on a handful of design choices; the Allen--Cahn equation is a well-understood and deliberately demanding benchmark for such methods; and each of the four enhancements considered here has been validated independently in prior work. What is missing is a study that brings these strands into contact. No existing work, to the author's knowledge, quantifies the accuracy cost of finite-difference differentiation against exact differentiation on the Allen--Cahn equation under otherwise identical conditions, nor combines uncertainty weighting, adaptive sampling, gradient regularisation, and two-stage optimisation into a single method and measures their joint effect on the same problem. Closing this gap --- with a controlled three-way comparison, a quantified finite-difference error floor, and an honest account of what the enhancements do and do not achieve --- is the task of the chapters that follow.

@@ -1,0 +1,65 @@
+\contentsline {chapter}{Declaration}{i}{chapter*.1}%
+\contentsline {chapter}{Certificate}{ii}{chapter*.2}%
+\contentsline {chapter}{Dedication}{iii}{chapter*.3}%
+\contentsline {chapter}{Acknowledgements}{iv}{chapter*.4}%
+\contentsline {chapter}{Abstract}{v}{chapter*.5}%
+\contentsline {chapter}{List of Abbreviations}{vii}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Introduction}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Background and Motivation}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}The Allen--Cahn Equation}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Problem Statement}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Research Objectives}{5}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Novel Contributions}{6}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Thesis Organisation}{6}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Literature Review}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Physics-Informed Neural Networks}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}The Allen--Cahn Equation as a Benchmark}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Automatic Differentiation versus Finite Differences}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The CAN-PINN Methods}{10}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Uncertainty Weighting in Multi-Objective Learning}{11}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Adaptive Sampling Strategies}{11}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Regularisation and Optimisation}{11}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Summary and Research Gap}{12}{section.2.8}%
+\contentsline {chapter}{\numberline {3}Methodology}{14}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Problem Formulation}{14}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Test Cases}{14}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Reference Solution}{14}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Network Architecture}{15}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Method 1: Baseline PINN}{15}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Method 2: Original CAN-PINN}{15}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Quantification of Error Floor}{16}{subsection.3.4.1}%
+\contentsline {section}{\numberline {3.5}Method 3: Enhanced Adaptive PINN}{16}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Enhancement 1: Uncertainty-Weighted Loss}{16}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Enhancement 2: Residual-Based Adaptive Sampling}{16}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Enhancement 3: Gradient Penalty}{17}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Enhancement 4: L-BFGS Fine-Tuning}{17}{subsection.3.5.4}%
+\contentsline {section}{\numberline {3.6}Training Configuration}{17}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Evaluation Metrics}{17}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Results}{18}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Overview}{18}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Three-Way Comparison: PDE Residual}{18}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Validation of FD Error Floor}{18}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Reference Solutions}{19}{section.4.4}%
+\contentsline {section}{\numberline {4.5}L2 Error Analysis}{19}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Solution Quality}{19}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Enhancement Ablation}{19}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Optimiser Behaviour}{19}{section.4.8}%
+\contentsline {chapter}{\numberline {5}Discussion}{20}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Interpretation of the FD Error Floor}{20}{section.5.1}%
+\contentsline {section}{\numberline {5.2}The Tanh Smoothness Limitation}{20}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Effectiveness of Enhancements}{21}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Comparison with CAN-PINN Literature}{21}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Limitations}{21}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Conclusion}{22}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Summary of Findings}{22}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Contributions Revisited}{22}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Future Work}{23}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Concluding Remarks}{23}{section.6.4}%
+\contentsline {chapter}{\numberline {A}Key Code Listings}{24}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Network Architecture}{24}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Automatic Differentiation Residual}{24}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Finite-Difference Residual (CAN-PINN)}{25}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Uncertainty Weighting}{26}{section.A.4}%
+\contentsline {chapter}{\numberline {B}Supplementary Data}{27}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Full Results Tables}{27}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Hardware and Software Environment}{28}{section.B.2}%

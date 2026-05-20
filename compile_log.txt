@@ -11,3 +11,800 @@ Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
 
 (C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.cl
 o)) (settings.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geome
+try.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyva
+l.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex
+.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.
+sty))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geome
+try.cfg))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.s
+ty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.
+sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty
+)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmat
+h.sty
+For additional information on amsmath, use the `?' option.
+
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstex
+t.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen
+.sty))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy
+.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn
+.sty))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssy
+mb.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfo
+nts.sty))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsthm.
+sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/tools\bm.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\math
+tools.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhse
+tup.sty))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graph
+icx.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graph
+ics.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.
+sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\g
+raphics.cfg)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\p
+dftex.def)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/float\float.st
+y)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcap
+tion.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/caption\captio
+n.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/caption\captio
+n3.sty)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendla
+yer\tikz.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer
+\pgf.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\
+pgfrcs.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilitie
+s\pgfutil-common.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilitie
+s\pgfutil-latex.def)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilitie
+s\pgfrcs.code.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revi
+sion.tex)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer
+\pgfcore.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlaye
+r\pgfsys.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemla
+yer\pgfsys.code.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilitie
+s\pgfkeys.code.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilitie
+s\pgfkeyslibraryfiltered.code.tex))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemla
+yer\pgf.cfg)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemla
+yer\pgfsys-pdftex.def
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemla
+yer\pgfsys-common-pdf.def)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemla
+yer\pgfsyssoftpath.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemla
+yer\pgfsysprotocol.code.tex))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.
+sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\c
+olor.cfg)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathc
+olor.ltx))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcore.code.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+math.code.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathutil.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathparser.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.basic.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.trigonometric.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.random.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.comparison.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.base.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.round.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.misc.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfunctions.integerarithmetics.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathcalc.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+mathfloat.code.tex))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+int.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorepoints.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorepathconstruct.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorepathusage.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorescopes.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcoregraphicstate.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcoretransformations.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorequick.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcoreobjects.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorepathprocessing.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorearrows.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcoreshade.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcoreimage.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcoreexternal.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorelayers.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcoretransparency.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorepatterns.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclay
+er\pgfcorerdf.code.tex)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\
+pgfmoduleshapes.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\
+pgfmoduleplot.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibil
+ity\pgfcomp-version-0-65.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibil
+ity\pgfcomp-version-1-18.sty))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\
+pgffor.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\
+pgfkeys.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilitie
+s\pgfkeys.code.tex))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfma
+th.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgf
+math.code.tex))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilitie
+s\pgffor.code.tex))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontend
+layer/tikz\tikz.code.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/librarie
+s\pgflibraryplothandlers.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\
+pgfmodulematrix.code.tex)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontend
+layer/tikz/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\bookt
+abs.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multi
+row.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.st
+y)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtabl
+e.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/graphics\dvips
+nam.def)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/listings\listi
+ngs.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpa
+tch.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmi
+sc.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/listings\listi
+ngs.cfg))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstla
+ng1.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.
+sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyper
+ref.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvse
+tkeys.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys
+\kvdefinekeys.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pd
+fescape.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxc
+mds.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\p
+dftexcmds.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\in
+fwarerr.sty)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolo
+r.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\namer
+ef.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refco
+unt.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestri
+ng\gettitlestring.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvop
+tions.sty)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etool
+box.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\st
+ringenc.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1en
+c.def)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intc
+alc.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc
+.def)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitse
+t.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\b
+igintcalc.sty)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdft
+ex.def
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck
+\rerunfilecheck.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounte
+r\uniquecounter.sty)))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setsp
+ace.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancy
+hdr.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\title
+sec.sty)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\alg
+orithm.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.st
+y))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\a
+lgpseudocode.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\a
+lgorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+)) (C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
+)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3ba
+ckend-pdftex.def)
+No file main.aux.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\su
+pp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\e
+pstopdf-base.sty
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epsto
+pdf-sys.cfg))
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcapt
+ion.sty) (preliminary/title_page.tex
+
+! LaTeX Error: File `university_logo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.12 ...ics[width=0.25\textwidth]{university_logo}
+                                                  \\[1.5cm]
+[1{C:/Users/Muhammad Noman/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:
+/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.en
+c}]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[2]) (preliminary/declaration.tex
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.
+fd)
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.
+fd)
+pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.24 \newpage
+              [1{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/en
+c/dvips/lm/lm-ts1.enc}]) (preliminary/certificate.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.ii}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.25 \newpage
+              [2]) (preliminary/dedication.tex [3])
+(preliminary/acknowledgement.tex [4]) (preliminary/abstract.tex
+Overfull \hbox (6.82826pt too wide) in paragraph at lines 23--24
+\T1/lmr/m/n/12 Dif-fer-en-ti-a-tion, Fi-nite Dif-fer-ences, Un-cer-tainty Weigh
+t-ing, Adap-tive Sam-pling, Phase-
+[5{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-
+mathit.enc}{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/enc/dvi
+ps/lm/lm-rm.enc}{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/en
+c/dvips/lm/lm-mathsy.enc}]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[6]) (preliminary/abbreviations.tex
+Underfull \hbox (badness 1331) in paragraph at lines 13--14
+[]|\T1/lmr/m/n/12 Convolutional Ac-cel-er-ated Neu-ral Net-work Physics-
+[7])
+No file main.toc.
+[8]
+No file main.lof.
+[9]
+No file main.lot.
+(chapters/01_introduction.tex [1]
+Chapter 1.
+
+Package natbib Warning: Citation `raissi2019physics' on page 2 undefined on inp
+ut line 14.
+
+[2]
+
+Package natbib Warning: Citation `allen1979microscopic' on page 3 undefined on 
+input line 27.
+
+
+LaTeX Warning: Reference `fig:ac_intro' on page 3 undefined on input line 29.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[3]
+
+Package natbib Warning: Citation `baydin2018automatic' on page 4 undefined on i
+nput line 45.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[4 <./figures/fig_ch1_allen_cahn_intro.png>]
+
+Package natbib Warning: Citation `chiu2022can' on page 5 undefined on input lin
+e 47.
+
+
+Package natbib Warning: Citation `gao2022canpinn' on page 5 undefined on input 
+line 47.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[5]
+
+LaTeX Warning: Reference `ch:literature' on page 6 undefined on input line 74.
+
+
+LaTeX Warning: Reference `ch:methodology' on page 6 undefined on input line 74.
+
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[6]
+
+LaTeX Warning: Reference `ch:results' on page 7 undefined on input line 76.
+
+
+LaTeX Warning: Reference `ch:discussion' on page 7 undefined on input line 76.
+
+
+LaTeX Warning: Reference `ch:conclusion' on page 7 undefined on input line 76.
+
+) (chapters/02_literature_review.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[7]
+Chapter 2.
+
+Package natbib Warning: Citation `raissi2019physics' on page 8 undefined on inp
+ut line 12.
+
+
+LaTeX Warning: Reference `eq:pinn_loss_generic' on page 8 undefined on input li
+ne 19.
+
+[8]
+
+Package natbib Warning: Citation `allen1979microscopic' on page 9 undefined on 
+input line 24.
+
+
+Package natbib Warning: Citation `e2018allen' on page 9 undefined on input line
+ 26.
+
+
+Package natbib Warning: Citation `cai2021pinn_phase' on page 9 undefined on inp
+ut line 26.
+
+
+Package natbib Warning: Citation `baydin2018automatic' on page 9 undefined on i
+nput line 31.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[9]
+
+Package natbib Warning: Citation `krishnapriyan2024ad' on page 10 undefined on 
+input line 38.
+
+
+Package natbib Warning: Citation `chiu2022can' on page 10 undefined on input li
+ne 38.
+
+
+Package natbib Warning: Citation `chiu2022can' on page 10 undefined on input li
+ne 43.
+
+
+Package natbib Warning: Citation `gao2022canpinn' on page 10 undefined on input
+ line 43.
+
+
+LaTeX Warning: Reference `eq:central_diff' on page 10 undefined on input line 4
+5.
+
+
+Overfull \hbox (28.54056pt too wide) in paragraph at lines 47--47
+|[]\T1/lmr/bx/n/17.28 Uncertainty Weight-ing in Multi-Objective Learn-
+
+LaTeX Warning: Reference `eq:pinn_loss_generic' on page 10 undefined on input l
+ine 50.
+
+
+Package natbib Warning: Citation `kendall2017uncertainties' on page 10 undefine
+d on input line 50.
+
+
+Package natbib Warning: Citation `kendall2018multi' on page 10 undefined on inp
+ut line 50.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[10]
+
+Package natbib Warning: Citation `liu2023adaptive' on page 11 undefined on inpu
+t line 55.
+
+
+Package natbib Warning: Citation `han2022residual' on page 11 undefined on inpu
+t line 60.
+
+
+Package natbib Warning: Citation `gao2023failure' on page 11 undefined on input
+ line 60.
+
+
+Package natbib Warning: Citation `constantine2015adaptive' on page 11 undefined
+ on input line 60.
+
+
+Package natbib Warning: Citation `wang2023gradient' on page 11 undefined on inp
+ut line 65.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[11{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm
+-mathex.enc}]
+
+Package natbib Warning: Citation `kingma2015adam' on page 12 undefined on input
+ line 67.
+
+
+Package natbib Warning: Citation `nocedal2006numerical' on page 12 undefined on
+ input line 67.
+
+
+Package natbib Warning: Citation `rahman2023two' on page 12 undefined on input 
+line 67.
+
+
+Package natbib Warning: Citation `daw2022stochastic' on page 12 undefined on in
+put line 67.
+
+
+LaTeX Warning: Reference `fig:innovation_flow' on page 12 undefined on input li
+ne 69.
+
+) (chapters/03_methodology.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[12 <./figures/fig_ch2_innovation_flow.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[13]
+Chapter 3.
+
+Overfull \hbox (2.41481pt too wide) in paragraph at lines 45--46
+\T1/lmr/m/n/12 Ground-truth so-lu-tions are com-puted us-ing the Crank-Nicolson
+ (CN) finite-difference
+[14]
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd)
+
+Package natbib Warning: Citation `gao2022canpinn' on page 15 undefined on input
+ line 85.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[15]
+
+Package natbib Warning: Citation `kendall2018multi' on page 16 undefined on inp
+ut line 116.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[16]) (chapters/04_results.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[17]
+Chapter 4.
+
+! LaTeX Error: File `../report_figures/fig1_three_way_comparison' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.35 .../report_figures/fig1_three_way_comparison}
+                                                  
+[18]
+
+! LaTeX Error: File `../report_figures/fig2_reference_solutions' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.55 ..../report_figures/fig2_reference_solutions}
+                                                  
+
+! LaTeX Error: File `../report_figures/fig3_l2_error_summary' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.65 ...]{../report_figures/fig3_l2_error_summary}
+                                                  
+
+! LaTeX Error: File `../report_figures/fig4_solution_comparison' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.75 ..../report_figures/fig4_solution_comparison}
+                                                  
+
+! LaTeX Error: File `../report_figures/figE_training_pipeline' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.91 ...{../report_figures/figE_training_pipeline}
+                                                  
+) (chapters/05_discussion.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[19]
+Chapter 5.
+[20]
+Overfull \hbox (8.98685pt too wide) in paragraph at lines 46--47
+[]\T1/lmr/bx/n/12 Uncertainty weight-ing \T1/lmr/m/n/12 au-to-mat-i-cally pri-o
+ri-tises the PDE resid-ual over IC/BC
+) (chapters/06_conclusion.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[21]
+Chapter 6.
+
+Overfull \hbox (1.54259pt too wide) in paragraph at lines 17--18
+\T1/lmr/m/n/12 achieves $\OT1/lmr/m/n/12 43%$ \T1/lmr/m/n/12 im-prove-ment over
+ the Base-line PINN through un-cer-tainty weight-
+
+LaTeX Warning: Reference `ch:introduction' on page 22 undefined on input line 2
+5.
+
+[22]
+
+Package natbib Warning: Citation `tancik2020fourier' on page 23 undefined on in
+put line 40.
+
+
+Package natbib Warning: Citation `li2020fourier' on page 23 undefined on input 
+line 46.
+
+) (appendices/appendix_a_code.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[23]
+Appendix A.
+[24]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[25]) (appendices/appendix_b_data.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[26]
+Appendix B.
+) [27]
+No file main.bbl.
+
+Package natbib Warning: There were undefined citations.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[28] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)<C:/Users/Muhammad Noman/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Muhammad
+ Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/
+Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><
+C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmm
+i12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/lm/lmmi6.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/lm/lmmi8.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/lm/lmr12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Muhammad Noman/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Muhammad Noman/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Muhammad Noman
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Muham
+mad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Use
+rs/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pf
+b><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/
+lmtt10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/lm/lmtt12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/font
+s/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/Muhammad Noman/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (39 pages, 828438 bytes).
+Transcript written on main.log.

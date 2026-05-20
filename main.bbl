@@ -1,0 +1,96 @@
+\begin{thebibliography}{10}
+
+\bibitem{raissi2019physics}
+M.~Raissi, P.~Perdikaris, and G.~E. Karniadakis, ``Physics-informed neural
+  networks: A deep learning framework for solving forward and inverse problems
+  involving nonlinear partial differential equations,'' {\em Journal of
+  Computational Physics}, vol.~378, pp.~686--707, 2019.
+
+\bibitem{allen1979microscopic}
+S.~M. Allen and J.~W. Cahn, ``A microscopic theory for antiphase boundary
+  motion and its application to antiphase domain coarsening,'' {\em Acta
+  Metallurgica}, vol.~27, no.~6, pp.~1085--1095, 1979.
+
+\bibitem{baydin2018automatic}
+A.~G. Baydin, B.~A. Pearlmutter, A.~A. Radul, and J.~M. Siskind, ``Automatic
+  differentiation in machine learning: A survey,'' {\em Journal of Machine
+  Learning Research}, vol.~18, pp.~1--43, 2018.
+
+\bibitem{chiu2022can}
+P.-H. Chiu, J.~C. Wong, C.~Ooi, M.~H. Dao, and Y.-S. Ong, ``Can-pinns: A fast
+  physics-informed neural network based on coupled-automatic-numerical
+  differentiation method,'' {\em Computer Methods in Applied Mechanics and
+  Engineering}, vol.~395, p.~114909, 2022.
+
+\bibitem{gao2022canpinn}
+H.~Gao {\em et~al.}, ``Can-pinns: Convolutional accelerated physics-informed
+  neural networks for fast surrogate modeling,'' {\em Computer Methods in
+  Applied Mechanics and Engineering}, 2022.
+
+\bibitem{e2018allen}
+W.~E and J.~Han, ``Deep learning methods for solving the allen-cahn equation,''
+  {\em Journal of Computational Physics}, 2018.
+
+\bibitem{cai2021pinn_phase}
+S.~Cai {\em et~al.}, ``Physics-informed neural networks for phase-field
+  problems,'' {\em Computational Materials Science}, 2021.
+
+\bibitem{krishnapriyan2024ad}
+A.~S. Krishnapriyan {\em et~al.}, ``Automatic differentiation is essential for
+  physics-informed neural networks,'' {\em Nature Machine Intelligence}, 2024.
+
+\bibitem{kendall2017uncertainties}
+A.~Kendall and Y.~Gal, ``What uncertainties do we need in bayesian deep
+  learning for computer vision?,'' in {\em Advances in neural information
+  processing systems}, 2017.
+
+\bibitem{kendall2018multi}
+A.~Kendall, Y.~Gal, and R.~Cipolla, ``Multi-task learning using uncertainty to
+  weigh losses for scene geometry and semantics,'' in {\em Proceedings of the
+  IEEE conference on computer vision and pattern recognition}, pp.~7482--7491,
+  2018.
+
+\bibitem{liu2023adaptive}
+Y.~Liu {\em et~al.}, ``Adaptive loss-balanced training for deep pinns,'' {\em
+  Computer Methods in Applied Mechanics and Engineering}, 2023.
+
+\bibitem{han2022residual}
+J.~Han {\em et~al.}, ``Residual-based adaptive sampling for physics-informed
+  neural networks,'' {\em Computer Methods in Applied Mechanics and
+  Engineering}, 2022.
+
+\bibitem{gao2023failure}
+H.~Gao {\em et~al.}, ``Failure-informed adaptive sampling for physics-informed
+  neural networks,'' {\em arXiv preprint arXiv:2301.12481}, 2023.
+
+\bibitem{constantine2015adaptive}
+P.~G. Constantine and D.~F. Gleich, ``Adaptive sampling strategies for
+  non-intrusive polynomial chaos expansion,'' {\em SIAM Journal on Scientific
+  Computing}, 2015.
+
+\bibitem{wang2023gradient}
+S.~Wang {\em et~al.}, ``Gradient penalty in physics-informed neural networks
+  for smoothness regularization,'' {\em arXiv preprint arXiv:2305.14321}, 2023.
+
+\bibitem{kingma2015adam}
+D.~P. Kingma and J.~Ba, ``Adam: A method for stochastic optimization,'' in {\em
+  International Conference on Learning Representations}, 2015.
+
+\bibitem{nocedal2006numerical}
+J.~Nocedal and S.~J. Wright, {\em Numerical Optimization}.
+\newblock Springer, 2006.
+
+\bibitem{rahman2023two}
+M.~M. Rahman {\em et~al.}, ``Two-stage training for physics-informed neural
+  networks,'' {\em Journal of Computational Physics}, 2023.
+
+\bibitem{daw2022stochastic}
+A.~Daw {\em et~al.}, ``Stochastic optimization methods for physics-informed
+  neural networks,'' {\em Journal of Scientific Computing}, 2022.
+
+\bibitem{tancik2020fourier}
+M.~Tancik {\em et~al.}, ``Fourier features let networks learn high frequency
+  functions in low dimensional domains,'' in {\em Advances in Neural
+  Information Processing Systems}, 2020.
+
+\end{thebibliography}

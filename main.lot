@@ -1,0 +1,13 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Test cases for numerical experiments}}{14}{table.caption.12}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Training hyperparameters}}{17}{table.caption.13}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces PDE residual $\mathcal {L}_\text {PDE}$ comparison across methods (TC2, sin IC, $\varepsilon =0.01$)}}{18}{table.caption.14}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Complete results across all four test cases}}{27}{table.caption.20}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Computational environment}}{28}{table.caption.21}%
