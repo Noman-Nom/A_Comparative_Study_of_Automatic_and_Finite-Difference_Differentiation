@@ -4,62 +4,60 @@
 \chapter{Discussion}
 \label{ch:discussion}
 
-\section{Interpretation of the FD Error Floor}
+The results of Chapter~\ref{ch:results} raise two questions that deserve more than a numerical answer. Why does the finite-difference method fail in the specific way it does, and why do both automatic-differentiation methods stall at the same field-accuracy ceiling regardless of how well they minimise the equation? This chapter takes up each in turn, then assesses what the enhancements genuinely contribute, sets the findings against the wider literature, and is candid about the boundaries within which all of this holds.
+
+\section{Interpreting the Finite-Difference Error Floor}
 \label{sec:fd_discussion}
 
-The $149\times$ degradation in PDE residual observed for the Original CAN-PINN is not a failure of optimisation — it is a mathematical inevitability. The Taylor series expansion reveals:
+The roughly $210$-fold gap in PDE loss between the finite-difference CAN-PINN and the automatic-differentiation baseline is best understood not as a failure of optimisation but as a consequence of arithmetic. Because the residual computed by the finite-difference method contains the truncation term $E_\text{FD} = \tfrac{h^2}{12}\,\partial^4 u/\partial x^4$, and the PDE loss is the mean of the squared residual, the loss is bounded below by a strictly positive quantity that no choice of weights can remove,
 \begin{equation}
-    \mathcal{L}_\text{PDE}^\text{FD} \geq \frac{h^4}{144} \left\langle\left(\frac{\partial^4 u}{\partial x^4}\right)^2\right\rangle > 0 \quad \forall \theta
+    \mathcal{L}_\text{PDE}^\text{FD} \;\geq\; \frac{h^4}{144}\,
+    \left\langle\!\left(\frac{\partial^4 u}{\partial x^4}\right)^{\!2}\right\rangle \;>\; 0
+    \qquad \text{for all } \theta.
+    \label{eq:floor_inequality}
 \end{equation}
+The right-hand side depends on the stencil width and the curvature of the solution, both of which are fixed once the problem and the discretisation are chosen; the network parameters $\theta$ do not appear. This is what it means for the floor to be permanent. Additional epochs, learning-rate schedules, or a larger network change the left-hand side only down to the point where it meets the bound, and no further.
 
-No amount of additional training epochs or learning rate scheduling can reduce $\mathcal{L}_\text{PDE}^\text{FD}$ below this floor. This is a critical finding for practitioners who may otherwise attribute high FD-PINN loss to insufficient training.
+The practical importance of~\eqref{eq:floor_inequality} is easy to overlook. A practitioner who trains a finite-difference PINN and observes a stubborn loss of order $10^{-3}$ may reasonably conclude that the model is undertrained and respond by training longer or tuning the optimiser. The analysis here shows that on a stiff problem this effort is misdirected: the loss has not stalled because optimisation failed but because it has reached a floor set by the discretisation. The close agreement between the predicted floor and the measured one, established in Section~\ref{sec:fd_error}, turns this from a plausible argument into a quantitative one. The dependence on $\varepsilon$ follows the same logic. Because the fourth derivative across the interface scales as $\varepsilon^{-2}$, the floor in~\eqref{eq:floor_inequality} rises sharply as the interface sharpens, so the finite-difference penalty is worst exactly in the regime where phase-field problems are most interesting.
 
-The dependency on $\varepsilon$ is intuitive: sharper interfaces (smaller $\varepsilon$) produce larger fourth-order derivatives $|\partial^4 u / \partial x^4| \sim \varepsilon^{-2}$, amplifying the FD error floor.
-
-\section{The Tanh Smoothness Limitation}
+\section{The Tanh Smoothness Ceiling}
 \label{sec:tanh_limitation}
 
-The $37\%$ $L^2$ error plateau observed for both AD-based methods at $\varepsilon = 0.01$ is not a training failure — it is a fundamental representational limitation. Tanh-activated MLPs are $C^\infty$-smooth:
+The more subtle finding concerns field accuracy rather than the PDE residual. Both the baseline and the CAN-PINN converge to a relative $L^2$ error of about $37\%$ at $\varepsilon = 0.01$, despite their PDE losses differing by two orders of magnitude. A method can therefore satisfy the equation far better and yet reproduce the true field no more accurately. The natural explanation is that the limit on field accuracy is not imposed by the differentiation scheme at all, but by what the network is capable of representing.
+
+A Tanh multilayer perceptron is infinitely differentiable; for every choice of weights,
 \begin{equation}
-    u_\theta \in C^\infty(\mathbb{R}^2) \quad \text{for all } \theta
+    u_\theta \in C^\infty(\R^2).
 \end{equation}
-
-The true Allen-Cahn solution with $\varepsilon = 0.01$ has sharp phase interfaces with very large (though bounded) high-order derivatives. The $L^2$ approximation error satisfies:
+The Allen--Cahn solution at small $\varepsilon$, by contrast, approaches a near-discontinuity, with derivatives that grow as the interface thins. A smooth function approximating a near-step must compromise across the transition, and the resulting approximation error cannot be driven to zero,
 \begin{equation}
-    \inf_\theta \|u_\theta - u_\text{true}\|_{L^2} \geq \delta(\varepsilon) > 0
+    \inf_\theta \norm{u_\theta - u_\text{true}}_{L^2} \;\geq\; \delta(\varepsilon) \;>\; 0,
+    \label{eq:ceiling}
 \end{equation}
+where the floor $\delta(\varepsilon)$ grows as the interface sharpens. The decisive evidence that~\eqref{eq:ceiling} --- rather than a training failure --- governs the results is the way the plateau moves with $\varepsilon$. At $\varepsilon = 0.01$ the error settles near $37\%$; at the gentler $\varepsilon = 0.05$ it falls to about $21\%$. A training failure would not track interface sharpness so cleanly, whereas a representational limit predicts exactly this trend: a smoother target is easier for a smooth network to match. The spatial concentration of error in a thin band along the interface, seen in the solution comparison of Chapter~\ref{ch:results}, completes the picture. Figure~\ref{fig:error_breakdown} brings these error sources together, distinguishing the discretisation floor that afflicts the finite-difference method from the representational ceiling shared by all the Tanh-based methods.
 
-Evidence from the $\varepsilon$-dependency:
-\begin{itemize}
-    \item $\varepsilon = 0.01$ (sharp): $L^2$ error $\approx 37\%$
-    \item $\varepsilon = 0.05$ (smooth): $L^2$ error $\approx 21\%$
-\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig_ch5_error_breakdown.png}
+    \caption[Sources of error]{The two distinct sources of error identified in this thesis. The finite-difference truncation floor limits how well the equation can be satisfied and is specific to the differentiation scheme; the Tanh representational ceiling limits how well the field can be reproduced and is shared by every method built on a smooth network.}
+    \label{fig:error_breakdown}
+\end{figure}
 
-Smoother solutions are better approximated by smooth networks.
+Recognising the ceiling as architectural points directly to the kind of remedy that would be needed to breach it. If the obstacle is the smoothness of the network's function class, then enriching that class --- for instance with Fourier feature embeddings that inject high-frequency content~\cite{tancik2020fourier} --- is the natural avenue, and one that no amount of work on the differentiation scheme or the optimiser could substitute for. This is taken up among the directions for future work in Chapter~\ref{ch:conclusion}.
 
-\section{Effectiveness of Enhancements}
+\section{What the Enhancements Contribute}
 \label{sec:enhancement_discussion}
 
-The $43\%$ overall improvement of the Enhanced Adaptive PINN over the Baseline PINN confirms that all four enhancements provide complementary benefits:
+The Enhanced Adaptive PINN improves on the baseline PDE loss by about $43\%$, from $2.08 \times 10^{-5}$ to $1.19 \times 10^{-5}$, and it is worth being precise about what this does and does not establish. It does show that, taken as a package on top of exact differentiation, the four enhancements yield a measurable gain in how well the equation is satisfied. Each is independently motivated: uncertainty weighting removes the need to hand-balance the loss terms and guards against the failure mode in which the boundary terms are satisfied while the PDE residual languishes; adaptive sampling steers collocation effort toward the interface where the residual concentrates; the gradient penalty suppresses oscillations near that interface; and the L-BFGS stage extracts a final refinement from curvature information once Adam has done the coarse work.
 
-\begin{enumerate}
-    \item \textbf{Uncertainty weighting} automatically prioritises the PDE residual over IC/BC when needed, preventing the common failure mode of a flat PDE loss with well-satisfied boundary conditions.
-    \item \textbf{Adaptive sampling} concentrates collocation points near evolving interfaces, where the PDE residual is highest.
-    \item \textbf{Gradient penalty} suppresses spurious oscillations that develop in Tanh networks near sharp features.
-    \item \textbf{L-BFGS fine-tuning} exploits second-order curvature information to escape the Adam plateau, achieving a further $2.4\times$ reduction in PDE loss.
-\end{enumerate}
+What the results do not support is a ranking of the four against one another. Because the enhancements were applied together and not in isolation, the experiments cannot apportion the $43\%$ among them, and the thesis deliberately refrains from doing so. The behaviour of the L-BFGS stage in particular cautions against over-generalising: its refinement was clear on cases where the Adam stage had reached a favourable region, but marginal where it had not, so its contribution is real but conditional rather than guaranteed. An ablation that adds the enhancements incrementally would be required to make stronger claims, and this is identified as future work rather than asserted here. It should also be remembered that the $43\%$ gain is in PDE loss, the metric in which improvement is possible; the field-accuracy ceiling of Section~\ref{sec:tanh_limitation} means the enhancements cannot, and do not, move the $L^2$ error far from the architectural plateau.
 
-\section{Comparison with CAN-PINN Literature}
+\section{Relation to the CAN-PINN Literature}
 \label{sec:comparison_lit}
 
-% TODO: Compare results with published CAN-PINN numbers
+The findings sit comfortably alongside the existing analysis of finite-difference and coupled PINNs. \citet{chiu2022can} provide a careful treatment of the truncation behaviour of such schemes, and the floor measured here is a concrete instance of exactly the kind of error their analysis anticipates, made visible by deliberately choosing a stiff problem where the fourth derivative is large. The coupled automatic--numerical formulations in that line of work are, in effect, attempts to retain some of the speed of a stencil while limiting its truncation cost; the present results clarify what is at stake if the numerical component is used without such mitigation. The broader argument of \citet{krishnapriyan2024ad}, that exact differentiation is essential for accurate PINNs, is supported here in a specific and quantitative form: on the Allen--Cahn equation the exact-differentiation methods sit two orders of magnitude below the finite-difference method in PDE loss, and the gap is shown to be structural. The contribution of this thesis is less to overturn that literature than to give it a sharp, reproducible empirical anchor on a problem chosen to make the effect unmistakable.
 
 \section{Limitations}
 \label{sec:limitations}
 
-\begin{enumerate}
-    \item \textbf{One-dimensional domain}: Results may not directly extend to 2D or 3D Allen-Cahn, where interface topology becomes more complex.
-    \item \textbf{Fixed architecture}: All three methods use the same $3 \times 50$ Tanh MLP. Architecture-specific enhancements (Fourier features, residual connections) are not evaluated.
-    \item \textbf{No ablation study}: Individual contributions of each enhancement are not isolated in separate experiments.
-    \item \textbf{Computational overhead}: The Enhanced Adaptive PINN is $3-4\times$ slower per run due to the L-BFGS stage and adaptive resampling.
-\end{enumerate}
+Several limitations bound the scope of these conclusions and should be kept in view. The study is confined to a one-dimensional problem; in two or three dimensions the interface acquires its own geometry and topology, and while the finite-difference floor and the smoothness ceiling would both be expected to persist in some form, their relative importance in higher dimensions is not established here. All three methods share a single fixed architecture, the $3 \times 50$ Tanh network, so the results speak to that architecture and not to alternatives such as Fourier-feature or residual networks that might raise the representational ceiling. The enhancements were evaluated only in combination, which, as discussed, prevents any statement about their individual contributions. And the Enhanced Adaptive PINN carries a substantial computational cost, training in $572$ seconds against the baseline's $210$, so its accuracy gain comes at more than double the training time --- a trade-off that will not always be worth making. None of these caveats undercuts the central findings, but each marks a direction in which they would need to be tested before being generalised.
