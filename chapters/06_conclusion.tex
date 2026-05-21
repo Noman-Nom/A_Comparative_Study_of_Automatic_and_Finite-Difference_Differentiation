@@ -21,9 +21,39 @@ Measured against the objectives set out in Chapter~\ref{ch:introduction}, the wo
 \section{Future Work}
 \label{sec:future_work}
 
-The most direct extension follows from the smoothness ceiling. If the obstacle to field accuracy is the smoothness of the network's function class, then enriching that class is the natural response, and Fourier feature embeddings~\cite{tancik2020fourier}, which inject high-frequency content that a plain Tanh network lacks, are the obvious candidate; testing whether they raise the $37\%$ plateau is the single most valuable next experiment. A complementary line of work would isolate the four enhancements through an incremental ablation, which the present study could not do, so that practitioners could be told not merely that the package helps but which parts of it carry the benefit on which kinds of problem.
+The findings open several distinct lines of further inquiry, which are best taken in order of how directly they follow from the results.
 
-Beyond these, the comparison methodology itself transfers readily. Applying it to two- and three-dimensional Allen--Cahn or to the related Cahn--Hilliard equation would test whether the finite-difference floor and the representational ceiling behave as expected when the interface acquires its own geometry. Operator-learning approaches, which learn a mapping between function spaces rather than a single solution, offer a different route altogether and may generalise more gracefully across values of $\varepsilon$ than a network trained at one setting. Finally, the core result --- the quantified finite-difference floor together with the three-way comparison --- appears to the author to be of publishable interest, with a natural home in a computational-mathematics venue.
+\subsection{Overcoming the Representational Ceiling}
+\label{subsec:fw_ceiling}
+
+The most direct extension follows from the smoothness ceiling, which the analysis identifies as the dominant limit on field accuracy once differentiation is exact. If the obstacle is the smoothness of the network's function class, then enriching that class is the natural response. Fourier feature embeddings~\cite{tancik2020fourier}, which map the input coordinates through a bank of sinusoids before the first layer, inject the high-frequency content that a plain Tanh network struggles to manufacture, and address both the expressive and the spectral-bias aspects of the ceiling identified in Chapter~\ref{ch:discussion}. Testing whether they raise the $37\%$ plateau is the single most valuable next experiment, and the controlled comparison framework of this thesis is ready to host it: one need only substitute the input layer and hold everything else fixed. Adaptive or learnable activation functions, and domain-decomposition schemes that fit separate networks to the interfacial and bulk regions, are alternative routes to the same end and would make instructive comparisons.
+
+\subsection{Isolating the Enhancements}
+\label{subsec:fw_ablation}
+
+A complementary line of work would isolate the four enhancements through an incremental ablation, which the present study could not do because the enhancements were applied as a package. Adding them one at a time --- and in different orders, since their effects may not be independent --- would reveal which carry the benefit, which are redundant, and which interact, so that practitioners could be told not merely that the combination helps but precisely where to spend their effort. The conditional behaviour of the L-BFGS stage observed here makes this especially worthwhile: a stage that helps only sometimes is exactly the kind of component whose value an ablation is needed to characterise.
+
+\subsection{Higher Dimensions and Related Equations}
+\label{subsec:fw_dimensions}
+
+The comparison methodology itself transfers readily beyond the one-dimensional setting. Applying it to two- and three-dimensional Allen--Cahn, or to the closely related Cahn--Hilliard equation with its conservation constraint and fourth-order spatial operator, would test whether the finite-difference floor and the representational ceiling behave as the analysis predicts when the interface acquires its own geometry and topology. The Cahn--Hilliard case is particularly interesting for the differentiation question, because its higher-order derivatives would be expected to widen the gap between exact and finite-difference differentiation still further. Curvature-driven motion in higher dimensions may also stress the smoothness ceiling differently, since the network must then represent a moving surface rather than a moving point.
+
+\subsection{Alternative Paradigms}
+\label{subsec:fw_operators}
+
+Operator-learning approaches, which learn a mapping between function spaces rather than a single solution, offer a different route altogether. Where a PINN must be retrained for each new value of $\varepsilon$ or each new initial condition, an operator method aims to learn the solution map once and evaluate it cheaply thereafter, which may generalise more gracefully across the family of problems studied here. Whether such methods inherit a version of the representational ceiling, or escape it by virtue of their different architecture, is an open and worthwhile question that the present framework could help to answer by supplying a like-for-like accuracy reference.
+
+\subsection{Toward Publication}
+\label{subsec:fw_publication}
+
+Finally, the core result --- the quantified finite-difference floor, the controlled three-way comparison, and the identification of the representational ceiling --- appears to the author to be of publishable interest. The combination of an a-priori prediction with a matching measurement, on a problem chosen to make the effect unmistakable, is the kind of clean and reproducible finding that a computational-mathematics venue values, and the honest treatment of what the enhancements do and do not achieve strengthens rather than weakens the case.
+
+\section{Broader Implications}
+\label{sec:implications}
+
+Stepping back from the specifics of the Allen--Cahn equation, the study illustrates a methodological point with wider relevance to physics-informed machine learning. The field has tended to report progress in terms of a single headline number, most often the training loss, and to attribute differences between methods to whichever component a paper happens to introduce. The experience of this thesis is a caution against both habits. A single metric concealed the most interesting result here: had only the PDE loss been reported, the two-hundred-fold superiority of exact differentiation would have looked like the whole story, and the representational ceiling --- arguably the more important limitation in practice, since it bounds the achievable solution accuracy --- would have gone unnoticed. It was only by measuring the field error against an independent reference, and by reading it alongside the residual, that the true situation became visible.
+
+The second implication concerns the value of distinguishing kinds of error. A practitioner confronted with a disappointing result needs to know whether the obstacle is mathematical, architectural, or a matter of training, because the appropriate response differs entirely in each case, and effort spent on the wrong one is wasted. This thesis has tried to model that diagnostic discipline on a small problem: separating a discretisation floor from a representational ceiling, predicting each from first principles, and confirming each against data. The particular numbers belong to the Allen--Cahn equation, but the way of reasoning about them does not.
 
 \section{Concluding Remarks}
 \label{sec:concluding}

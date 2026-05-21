@@ -336,7 +336,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.24 \newpage
+l.26 \newpage
               [1{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/en
 c/dvips/lm/lm-ts1.enc}]) (preliminary/certificate.tex
 pdfTeX warning (ext4): destination with the same identifier (name{page.ii}) has
@@ -397,7 +397,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[4 <./figures/fig_ch1_allen_cahn_intro.png>]
+[4 <./figures/fig_ch2_pinn_framework.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -413,7 +413,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[6]) (chapters/02_literature_review.tex
+[6{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-
+mathex.enc}]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -421,49 +422,23 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[7]
-Chapter 2.
+[7 <./figures/fig_ch1_allen_cahn_intro.png>]
 
-Package natbib Warning: Author undefined for citation`raissi2019physics' 
-(natbib)                on page 8 on input line 12.
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [8]
 
-Package natbib Warning: Author undefined for citation`allen1979microscopic' 
-(natbib)                on page 9 on input line 24.
-
-
-Package natbib Warning: Author undefined for citation`e2018allen' 
-(natbib)                on page 9 on input line 26.
-
-
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[9]
-
-Package natbib Warning: Author undefined for citation`krishnapriyan2024ad' 
-(natbib)                on page 10 on input line 38.
-
-
-Package natbib Warning: Author undefined for citation`chiu2022can' 
-(natbib)                on page 10 on input line 38.
-
-
-Overfull \hbox (28.54056pt too wide) in paragraph at lines 47--47
-|[]\T1/lmr/bx/n/17.28 Uncertainty Weight-ing in Multi-Objective Learn-
-
-Package natbib Warning: Author undefined for citation`kendall2017uncertainties'
- 
-(natbib)                on page 10 on input line 50.
-
-
-Package natbib Warning: Author undefined for citation`kendall2018multi' 
-(natbib)                on page 10 on input line 50.
-
+[9]) (chapters/02_literature_review.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -472,22 +447,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [10]
+Chapter 2.
 
-Package natbib Warning: Author undefined for citation`liu2023adaptive' 
-(natbib)                on page 11 on input line 55.
+Package natbib Warning: Author undefined for citation`raissi2019physics' 
+(natbib)                on page 11 on input line 15.
 
-
-Package natbib Warning: Author undefined for citation`han2022residual' 
-(natbib)                on page 11 on input line 60.
-
-
-Package natbib Warning: Author undefined for citation`gao2023failure' 
-(natbib)                on page 11 on input line 60.
-
-
-Package natbib Warning: Author undefined for citation`wang2023gradient' 
-(natbib)                on page 11 on input line 65.
-
+[11]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -495,21 +460,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[11{C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm
--mathex.enc}]
+[12]
 
-Package natbib Warning: Author undefined for citation`rahman2023two' 
-(natbib)                on page 12 on input line 67.
+Package natbib Warning: Author undefined for citation`allen1979microscopic' 
+(natbib)                on page 13 on input line 36.
 
-) (chapters/03_methodology.tex
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+Package natbib Warning: Author undefined for citation`e2018allen' 
+(natbib)                on page 13 on input line 38.
 
-[12 <./figures/fig_ch2_innovation_flow.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -518,12 +477,33 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [13]
-Chapter 3.
 
-Overfull \hbox (4.62708pt too wide) in paragraph at lines 12--13
-\T1/lmr/m/n/12 The gov-ern-ing equa-tion stud-ied through-out is the one-dimens
-ional Allen--Cahn phase-
+Package natbib Warning: Author undefined for citation`krishnapriyan2024ad' 
+(natbib)                on page 14 on input line 50.
+
+
+Package natbib Warning: Author undefined for citation`chiu2022can' 
+(natbib)                on page 14 on input line 50.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
 [14]
+Overfull \hbox (28.54056pt too wide) in paragraph at lines 61--61
+|[]\T1/lmr/bx/n/17.28 Uncertainty Weight-ing in Multi-Objective Learn-
+
+Package natbib Warning: Author undefined for citation`kendall2017uncertainties'
+ 
+(natbib)                on page 15 on input line 64.
+
+
+Package natbib Warning: Author undefined for citation`kendall2018multi' 
+(natbib)                on page 15 on input line 64.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -533,53 +513,32 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [15]
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+Package natbib Warning: Author undefined for citation`liu2023adaptive' 
+(natbib)                on page 16 on input line 69.
 
-[16 <./figures/fig_ch3_network_architecture.png>]
-(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd)
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[17 <./figures/fig_ch3_computational_graph.png>]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[18 <./figures/fig_ch3_derivatives_comparison.png>]
-
-Package natbib Warning: Author undefined for citation`kendall2018multi' 
-(natbib)                on page 19 on input line 153.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[19]
 
 Package natbib Warning: Author undefined for citation`han2022residual' 
-(natbib)                on page 20 on input line 173.
+(natbib)                on page 16 on input line 74.
 
 
 Package natbib Warning: Author undefined for citation`gao2023failure' 
-(natbib)                on page 20 on input line 173.
+(natbib)                on page 16 on input line 74.
 
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[16]
 
 Package natbib Warning: Author undefined for citation`wang2023gradient' 
-(natbib)                on page 20 on input line 186.
+(natbib)                on page 17 on input line 79.
+
+
+Package natbib Warning: Author undefined for citation`rahman2023two' 
+(natbib)                on page 17 on input line 81.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -588,7 +547,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[20 <./figures/fig_ch3_uncertainty_weights.png>]
+[17]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -596,7 +555,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[21 <./figures/fig_ch3_training_real.png>]) (chapters/04_results.tex
+[18 <./figures/fig_ch2_innovation_flow.png>]) (chapters/03_methodology.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -604,7 +563,29 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[22]
+[19 <./figures/fig_ch2_innovation_pyramid.png>]
+Chapter 3.
+
+Overfull \hbox (4.62708pt too wide) in paragraph at lines 12--13
+\T1/lmr/m/n/12 The gov-ern-ing equa-tion stud-ied through-out is the one-dimens
+ional Allen--Cahn phase-
+[20]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[21]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[22 <./figures/fig_ch3_network_architecture.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -613,10 +594,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [23]
-Chapter 4.
-[24]
-Overfull \hbox (3.21962pt too wide) in paragraph at lines 43--43
-|[]\T1/lmr/bx/n/17.28 Validation of the Finite-Difference Er-ror Floor| 
+(C:\Users\Muhammad Noman\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -624,7 +602,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[25 <./figures/fig_ch4_results_three_way.png>]
+[24 <./figures/fig_ch3_weight_init.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -632,7 +610,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[26]
+[25 <./figures/fig_ch3_computational_graph.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -640,7 +618,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[27 <./figures/fig_ch3_cn_reference_solutions.png>]
+[26 <./figures/fig_ch3_loss_real.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -648,8 +626,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[28 <./figures/fig_ch4_l2_error_real.png> <./figures/fig_ch4_tanh_limitation.pn
-g>]) (chapters/05_discussion.tex
+[27 <./figures/fig_ch3_derivatives_comparison.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -657,7 +634,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[29 <./figures/fig_ch4_solution_panels.png>]
+[28]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -665,9 +642,43 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[30]
-Chapter 5.
+[29 <./figures/fig_ch3_ad_vs_fd_error.png> <./figures/fig_ch3_numerical_loss.pn
+g>]
+
+Package natbib Warning: Author undefined for citation`kendall2018multi' 
+(natbib)                on page 30 on input line 190.
+
+
+Package natbib Warning: Author undefined for citation`han2022residual' 
+(natbib)                on page 30 on input line 210.
+
+
+Package natbib Warning: Author undefined for citation`gao2023failure' 
+(natbib)                on page 30 on input line 210.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[30 <./figures/fig_ch3_uncertainty_weights.png>]
+
+Package natbib Warning: Author undefined for citation`wang2023gradient' 
+(natbib)                on page 31 on input line 223.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
 [31]
+Underfull \hbox (badness 10000) in paragraph at lines 255--256
+[]\T1/lmr/m/n/12 Ini-tialise net-work weights $\OML/lmm/m/it/12 ^^R$ \T1/lmr/m/
+n/12 (Xavier uni-form) and log-variances
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -675,7 +686,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[32]
+[32 <./figures/fig_ch3_optimizer_table.png> <./figures/fig_ch3_training_real.pn
+g>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -683,16 +695,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[33 <./figures/fig_ch5_error_breakdown.png>]
-
-Package natbib Warning: Author undefined for citation`chiu2022can' 
-(natbib)                on page 34 on input line 58.
-
-
-Package natbib Warning: Author undefined for citation`krishnapriyan2024ad' 
-(natbib)                on page 34 on input line 58.
-
-) (chapters/06_conclusion.tex
+[33]) (chapters/04_results.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -701,16 +704,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [34]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
+Chapter 4.
 [35]
-Chapter 6.
-[36]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -718,7 +713,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[37]) (appendices/appendix_a_code.tex
+[36 <./figures/fig_ch4_results_three_way.png>]
+Overfull \hbox (3.21962pt too wide) in paragraph at lines 52--52
+|[]\T1/lmr/bx/n/17.28 Validation of the Finite-Difference Er-ror Floor| 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -726,8 +723,22 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[38]
-Appendix A.
+[37 <./figures/fig_ch4_three_way_comparison.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[38 <./figures/fig_ch3_cn_reference_solutions.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
 [39]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -736,7 +747,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[40]) (appendices/appendix_b_data.tex
+[40 <./figures/fig_ch4_l2_error_summary.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -744,9 +755,158 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[41]
+[41 <./figures/fig_ch4_l2_error_real.png> <./figures/fig_ch4_tanh_limitation.pn
+g>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[42 <./figures/fig_ch4_solution_panels.png>]) (chapters/05_discussion.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[43 <./figures/fig_ch4_solution_comparison.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[44]
+Chapter 5.
+[45]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[46]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[47]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[48 <./figures/fig_ch5_error_breakdown.png>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[49]
+
+Package natbib Warning: Author undefined for citation`chiu2022can' 
+(natbib)                on page 50 on input line 83.
+
+
+Package natbib Warning: Author undefined for citation`krishnapriyan2024ad' 
+(natbib)                on page 50 on input line 83.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[50]
+Underfull \hbox (badness 10000) in paragraph at lines 105--105
+[]|\T1/lmr/m/n/12 First-order train-ing plateaus
+) (chapters/06_conclusion.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[51]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[52]
+Chapter 6.
+[53]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[54]
+Overfull \hbox (0.90839pt too wide) in paragraph at lines 44--45
+\T1/lmr/m/n/12 Operator-learning ap-proaches, which learn a map-ping be-tween f
+unc-tion spaces rather
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[55])
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[56] (appendices/appendix_a_code.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[57]
+Appendix A.
+[58]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[59]) (appendices/appendix_b_data.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[60]
 Appendix B.
-) [42] (main.bbl
+) [61] (main.bbl
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -754,7 +914,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[43] [44])
+[62] [63])
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -762,7 +922,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[45] (main.aux) )
+[64] (main.aux) )
 (see the transcript file for additional information)<C:/Users/Muhammad Noman/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbsy10.pfb><C:/Users/Muhamma
 d Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/User
@@ -773,16 +933,19 @@ lic/lm/lmmi12.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/lm/lmmi6.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTe
 X/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Muhammad Noman/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/public/lm/lmmib10.pfb><C:/Users/Muhammad Noman/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Muhammad Noman/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Muhammad N
-oman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Muh
-ammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/
-Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10
-.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-lm/lmsy8.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1
-/public/lm/lmtk10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fo
-nts/type1/public/lm/lmtt10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/
-MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/Muhammad Noman/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (58 pages, 4585755 bytes).
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Muhammad Noman/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Muhammad 
+Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Mu
+hammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/U
+sers/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.
+pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmsy10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmsy8.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/lm/lmtk10.pfb><C:/Users/Muhammad Noman/AppData/Local/Programs/M
+iKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Muhammad Noman/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/Muhammad Noman/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/User
+s/Muhammad Noman/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symb
+ols/msbm10.pfb>
+Output written on main.pdf (77 pages, 7476758 bytes).
 Transcript written on main.log.

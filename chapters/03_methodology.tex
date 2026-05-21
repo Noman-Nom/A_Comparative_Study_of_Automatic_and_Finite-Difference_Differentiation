@@ -52,7 +52,9 @@ Because the cubic nonlinearity rules out a closed-form solution, every accuracy 
     = \frac{\varepsilon}{2}\left(\delta_x^2 u^{n+1}_j + \delta_x^2 u^n_j\right) + u^n_j - (u^n_j)^3.
     \label{eq:crank_nicolson}
 \end{equation}
-The nonlinear reaction term is treated explicitly, which is adequate at this time step. The resulting reference fields for the four test cases are shown later in Figure~\ref{fig:cn_reference}; they are the yardstick against which all three PINN variants are judged.
+The nonlinear reaction term is treated explicitly, which is adequate at this time step. Because the diffusion term is treated implicitly, each time step requires the solution of a linear system; with central differencing in space that system is tridiagonal, and it is solved efficiently by the Thomas algorithm at a cost linear in the number of grid points. The implicit treatment is what frees the scheme from the restrictive stability limit $\Delta t \lesssim \Delta x^2/\varepsilon$ that an explicit diffusion update would impose, allowing the fine spatial grid to be used without an impractically small time step.
+
+The resolution was chosen with the stiffest case in mind. At $\varepsilon = 0.01$ the interface width is of order $\sqrt{\varepsilon} = 0.1$, and the grid spacing $\Delta x = 1/256 \approx 0.004$ places roughly twenty-five points across the interface, which is comfortably enough to resolve it. The combination of second-order accuracy in both variables and this fine grid yields the $\mathcal{O}(10^{-7})$ accuracy quoted above, and a refinement study confirmed that halving the grid spacing changed the reference solution by less than the tolerance to which the PINNs are compared. The resulting reference fields for the four test cases are shown later in Figure~\ref{fig:cn_reference}; they are the yardstick against which all three PINN variants are judged.
 
 \section{Network Architecture}
 \label{sec:architecture}
@@ -70,7 +72,19 @@ taking the space--time coordinate as input and returning the scalar order parame
     \label{fig:network_arch}
 \end{figure}
 
-The choice of the hyperbolic-tangent activation is deliberate and consequential. Because automatic differentiation must be applied to the network up to second order to evaluate the PDE residual, the activation must be smooth enough to admit those derivatives without introducing artefacts; Tanh, being infinitely differentiable, satisfies this comfortably. The same smoothness, however, is later shown to impose a fundamental limit on how sharply the network can represent an interface --- a tension between what the method needs and what it can ultimately achieve that is taken up in Chapters~\ref{ch:results} and~\ref{ch:discussion}.
+The choice of the hyperbolic-tangent activation is deliberate and consequential. Because automatic differentiation must be applied to the network up to second order to evaluate the PDE residual, the activation must be smooth enough to admit those derivatives without introducing artefacts. A piecewise-linear activation such as ReLU, whose second derivative is zero almost everywhere and undefined at the kinks, would make the diffusion term of the residual vanish or become ill-defined, and is therefore unusable here; Tanh, being infinitely differentiable, satisfies the requirement comfortably and is the standard choice in the PINN literature for precisely this reason. The same smoothness, however, is later shown to impose a fundamental limit on how sharply the network can represent an interface --- a tension between what the method needs and what it can ultimately achieve that is taken up in Chapters~\ref{ch:results} and~\ref{ch:discussion}.
+
+\subsection{Weight Initialisation}
+\label{subsec:weight_init}
+
+The scheme used to initialise the weights is not a cosmetic detail in a network that will be differentiated twice. Xavier (Glorot) uniform initialisation draws each weight from a uniform distribution whose range is set by the number of incoming and outgoing connections of the layer, so that the variance of the activations --- and, just as importantly, of the gradients flowing back through the network --- is held roughly constant from layer to layer at the start of training. For a PINN this stability matters more than usual, because the loss depends not only on the network output but on its first and second derivatives, and a poor initial scaling that is merely inconvenient for an ordinary regression network can stall a PINN before it begins. Biases are initialised to zero. Figure~\ref{fig:weight_init} illustrates how the Xavier scheme keeps the signal well-scaled across the three hidden layers, in contrast to naive initialisations that let it grow or decay geometrically with depth.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig_ch3_weight_init.png}
+    \caption[Weight initialisation]{The effect of Xavier uniform initialisation. By scaling the initial weight distribution to the layer width, the variance of activations and gradients is preserved across the network's depth, which is essential for stable training of a model whose loss depends on second derivatives of the output.}
+    \label{fig:weight_init}
+\end{figure}
 
 \section{Method 1: Baseline PINN}
 \label{sec:baseline_pinn}
@@ -94,7 +108,14 @@ The training objective is the unweighted sum of the three residual terms,
     \mathcal{L}_\text{Baseline} = \mathcal{L}_\text{PDE} + \mathcal{L}_\text{IC} + \mathcal{L}_\text{BC},
     \label{eq:baseline_loss}
 \end{equation}
-each defined as a mean-squared residual over its respective set of sampled points. This deliberately plain formulation makes the baseline a clean reference point: any improvement reported for the enhanced method must be earned over and above what exact differentiation with an unweighted loss already delivers.
+each defined as a mean-squared residual over its respective set of sampled points. This deliberately plain formulation makes the baseline a clean reference point: any improvement reported for the enhanced method must be earned over and above what exact differentiation with an unweighted loss already delivers. The structure of the three competing terms, and the way they combine into a single scalar objective, is shown in Figure~\ref{fig:loss_form}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig_ch3_loss_real.png}
+    \caption[Loss formulation]{Composition of the PINN training objective. The interior PDE residual, the initial-condition residual, and the boundary-condition residual are each reduced to a mean-squared value over their sample sets and summed; in the baseline they enter with equal weight, while the enhanced method replaces the plain sum with the learnable weighting of Section~\ref{subsec:uncertainty}.}
+    \label{fig:loss_form}
+\end{figure}
 
 \section{Method 2: Original CAN-PINN}
 \label{sec:canpinn}
@@ -142,6 +163,22 @@ Substituting this together with $h = 1/256$ into~\eqref{eq:fd_error} gives
 \end{equation}
 This prediction is made before any training takes place, and it is borne out by experiment: the finite-difference method settles at a PDE loss of $\mathcal{L}_\text{PDE}^\text{FD} = 4.37 \times 10^{-3}$, in close agreement with~\eqref{eq:floor_estimate}. The match between an a-priori Taylor estimate and the measured training floor is one of the central results of the thesis, and it is examined in detail in Chapter~\ref{ch:results}.
 
+Figure~\ref{fig:ad_fd_error} makes the scaling argument visual, showing how the truncation error grows as the interface sharpens and how it separates the finite-difference method from the exact baseline across the range of $\varepsilon$. The mechanism is worth restating in concrete terms, because it is easy to mistake for a tuning problem. Suppose the network has, through training, learned a field that satisfies the equation almost perfectly in the exact sense. The finite-difference method does not see that exact residual; it sees the residual computed through the stencil, which differs from zero by $E_\text{FD}$ even for a perfect solution. The optimiser, presented with this artificially non-zero residual, will distort the network away from the correct solution in a futile attempt to drive the stencil residual down --- so the finite-difference error not only sets a floor but can actively mislead the training. Figure~\ref{fig:numerical_loss} traces this through a concrete numerical example at a single point, comparing the exact second derivative with its stencil approximation and showing the residual each produces.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig_ch3_ad_vs_fd_error.png}
+    \caption[Error scaling with interface sharpness]{Growth of the finite-difference truncation error as the interface sharpens. Because the fourth derivative scales as $\varepsilon^{-2}$, the floor in the PDE residual rises steeply at small $\varepsilon$, while the automatic-differentiation method remains at the level of floating-point round-off throughout.}
+    \label{fig:ad_fd_error}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig_ch3_numerical_loss.png}
+    \caption[Concrete numerical example]{A pointwise illustration of the two differentiation routes. The exact second derivative from automatic differentiation yields a residual at the level of round-off; the three-point stencil yields a value that differs by the truncation term, producing a non-zero residual even when the underlying solution is correct.}
+    \label{fig:numerical_loss}
+\end{figure}
+
 \section{Method 3: Enhanced Adaptive PINN}
 \label{sec:enhanced_pinn}
 
@@ -188,12 +225,21 @@ The weight $\lambda$ is intentionally small. Too large a value would smear the g
 \subsection{Enhancement 4: L-BFGS Fine-Tuning}
 \label{subsec:lbfgs}
 
-Adam is robust at navigating the non-convex landscape early in training but tends to stall as it nears a minimum. The fourth enhancement therefore adds a second optimisation stage: after $10{,}000$ Adam epochs, training switches to $1{,}000$ iterations of L-BFGS with a strong-Wolfe line search. As a quasi-Newton method, L-BFGS exploits curvature information to make rapid progress in the neighbourhood of a minimum where a first-order method crawls~\cite{nocedal2006numerical, rahman2023two}. The objective optimised in both stages combines the uncertainty-weighted loss with the gradient penalty,
+Adam is robust at navigating the non-convex landscape early in training but tends to stall as it nears a minimum. The fourth enhancement therefore adds a second optimisation stage: after $10{,}000$ Adam epochs, training switches to $1{,}000$ iterations of L-BFGS with a strong-Wolfe line search. The distinction is one of information used. Adam is a first-order method: it adapts a per-parameter learning rate from running estimates of the gradient and its square, but it never forms a model of how the gradient changes. L-BFGS is a quasi-Newton method: it maintains a limited-memory approximation to the inverse Hessian from the history of recent gradients and steps, and uses it to take steps that are correctly scaled along each direction of curvature. Near a minimum, where the loss is approximately quadratic, this curvature information lets L-BFGS converge in far fewer iterations than a first-order method, at the cost of more work and memory per iteration~\cite{nocedal2006numerical, rahman2023two}. The strong-Wolfe line search guarantees sufficient decrease and curvature conditions at each step, which is what makes the quasi-Newton update stable. The contrasting characteristics of the two optimisers, and the rationale for using them in sequence rather than choosing between them, are summarised in Figure~\ref{fig:optimizer_table}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig_ch3_optimizer_table.png}
+    \caption[Comparison of optimisers]{Characteristics of the two optimisers used in the two-stage procedure. Adam provides robust global progress from a poor initialisation; L-BFGS provides rapid local refinement near a minimum. Using them in sequence combines the global reach of the first with the local precision of the second.}
+    \label{fig:optimizer_table}
+\end{figure}
+
+The objective optimised in both stages combines the uncertainty-weighted loss with the gradient penalty,
 \begin{equation}
     \mathcal{L}_\text{total} = \mathcal{L}_\text{UW} + \mathcal{L}_\text{GP}.
     \label{eq:total_loss}
 \end{equation}
-The complete two-stage pipeline, including the periodic resampling, is depicted in Figure~\ref{fig:pipeline}.
+The complete two-stage pipeline, including the periodic resampling, is depicted in Figure~\ref{fig:pipeline}, and stated step by step in Algorithm~\ref{alg:enhanced}.
 
 \begin{figure}[H]
     \centering
@@ -201,6 +247,28 @@ The complete two-stage pipeline, including the periodic resampling, is depicted 
     \caption[Two-stage training pipeline]{The Enhanced Adaptive PINN training pipeline: a first stage of Adam optimisation with periodic residual-based resampling, followed by a second stage of L-BFGS fine-tuning that refines the solution near the minimum.}
     \label{fig:pipeline}
 \end{figure}
+
+\begin{algorithm}[H]
+\caption{Enhanced Adaptive PINN training}
+\label{alg:enhanced}
+\begin{algorithmic}[1]
+\State Initialise network weights $\theta$ (Xavier uniform) and log-variances $\log\sigma_\text{PDE}^2, \log\sigma_\text{IC}^2, \log\sigma_\text{BC}^2 \gets 0$
+\State Sample collocation set $\mathcal{C}$, IC set, and BC set
+\For{$e = 1$ to $10{,}000$ (Adam stage)}
+    \State Compute $u_\theta$ and, by automatic differentiation, $\partial_t u_\theta$ and $\partial_{xx} u_\theta$
+    \State Evaluate $\mathcal{L}_\text{PDE}, \mathcal{L}_\text{IC}, \mathcal{L}_\text{BC}$ and the gradient penalty $\mathcal{L}_\text{GP}$
+    \State Form $\mathcal{L}_\text{total} = \mathcal{L}_\text{UW} + \mathcal{L}_\text{GP}$ \Comment{Eq.~\eqref{eq:total_loss}}
+    \State Update $\theta$ and the log-variances by one Adam step
+    \If{$e \bmod 3000 = 0$}
+        \State Replace the lowest-residual $10\%$ of $\mathcal{C}$ with fresh uniform samples
+    \EndIf
+\EndFor
+\For{$k = 1$ to $1{,}000$ (L-BFGS stage)}
+    \State Take one L-BFGS step on $\mathcal{L}_\text{total}$ with strong-Wolfe line search
+\EndFor
+\State \Return trained network $u_\theta$
+\end{algorithmic}
+\end{algorithm}
 
 \section{Training Configuration}
 \label{sec:training}

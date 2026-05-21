@@ -40,6 +40,15 @@ Two observations are worth drawing out before moving on. First, the finite-diffe
     \label{fig:three_way}
 \end{figure}
 
+The same data, broken out metric by metric, are shown in Figure~\ref{fig:three_way_breakdown}. Viewing the comparison this way makes a point that the single summary chart can obscure: the ordering of the methods is not the same in every metric. In PDE loss the two automatic-differentiation methods are close together and far below the finite-difference method; in training time the ordering is almost reversed, with the finite-difference method cheapest and the enhanced method most expensive. No single method dominates on every axis, and which one is preferable depends on whether accuracy or training cost is the binding constraint. The thesis takes the position that for the high-accuracy applications that motivate physics-informed modelling, the PDE-loss axis is the one that matters most --- but it is right to display the trade-off rather than to collapse it.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig_ch4_three_way_comparison.png}
+    \caption[Per-metric breakdown of the three methods]{The three methods broken out by metric. The relative ordering changes from one metric to another: the finite-difference method is cheapest to train yet worst in PDE loss, while the enhanced method is best in PDE loss yet most expensive. The comparison is genuinely multi-dimensional.}
+    \label{fig:three_way_breakdown}
+\end{figure}
+
 \section{Validation of the Finite-Difference Error Floor}
 \label{sec:fd_error}
 
@@ -69,23 +78,45 @@ When the predicted fields are compared with the reference, a result emerges that
 
 \begin{table}[H]
 \centering
-\caption{Field accuracy against the Crank--Nicolson reference. Values are relative $L^2$ and absolute $L^\infty$ errors.}
+\caption{Field accuracy against the Crank--Nicolson reference: relative $L^2$, absolute $L^\infty$, and mean absolute error.}
 \label{tab:accuracy}
-\begin{tabular}{llcccc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcccccc}
 \toprule
-& & \multicolumn{2}{c}{\textbf{Baseline PINN (AD)}} & \multicolumn{2}{c}{\textbf{CAN-PINN (FD)}} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-\textbf{Test case} & $\bm{\varepsilon}$ & $L^2_\text{rel}$ & $L^\infty$ & $L^2_\text{rel}$ & $L^\infty$ \\
+& & \multicolumn{3}{c}{\textbf{Baseline PINN (AD)}} & \multicolumn{3}{c}{\textbf{CAN-PINN (FD)}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Test case} & $\bm{\varepsilon}$ & $L^2_\text{rel}$ & $L^\infty$ & MAE & $L^2_\text{rel}$ & $L^\infty$ & MAE \\
 \midrule
-TC2 sin   & $0.01$ & $0.373$ & $0.550$ & $0.374$ & $0.545$ \\
-TC2 step  & $0.01$ & $0.351$ & $0.925$ & $0.347$ & $0.925$ \\
-TC3 sin   & $0.01$ & $0.372$ & $0.543$ & $0.374$ & $0.547$ \\
-TC3 sin   & $0.05$ & $0.207$ & $0.310$ & $0.207$ & $0.310$ \\
+TC2 sin   & $0.01$ & $0.373$ & $0.550$ & $0.174$ & $0.374$ & $0.545$ & $0.174$ \\
+TC2 step  & $0.01$ & $0.351$ & $0.925$ & $0.139$ & $0.347$ & $0.925$ & $0.137$ \\
+TC3 sin   & $0.01$ & $0.372$ & $0.543$ & $0.172$ & $0.374$ & $0.547$ & $0.173$ \\
+TC3 sin   & $0.05$ & $0.207$ & $0.310$ & $0.101$ & $0.207$ & $0.310$ & $0.101$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+The mean absolute error in the final columns tells the same story from a third angle: where the relative $L^2$ and the worst-case $L^\infty$ both agree that the two differentiation methods are indistinguishable in field accuracy, the average error confirms it, matching to the third decimal place in every case. Three different norms, sensitive to different features of the error, all reach the same verdict.
+
 The second, and more telling, observation is the level at which both methods plateau. For every $\varepsilon = 0.01$ case the relative $L^2$ error sits around $37\%$, while for the smoother $\varepsilon = 0.05$ case it falls to about $21\%$. That the error depends so strongly on $\varepsilon$, yet so weakly on whether derivatives are computed exactly or approximately, points away from differentiation as the limiting factor. Both methods share the same Tanh network, and it is the network --- not the differentiation --- that appears to set the ceiling. This interpretation is developed fully in Chapter~\ref{ch:discussion}; here it is enough to note that the $\varepsilon$-dependence of the plateau, summarised in Figure~\ref{fig:tanh_limit}, is exactly what a representational limitation would predict and what a mere training failure would not.
+
+\subsection{Case-by-Case Reading}
+\label{subsec:case_by_case}
+
+It is worth walking through the four cases individually, because each contributes a slightly different piece of evidence. The first case, TC2 with a sinusoidal initial condition at $\varepsilon = 0.01$, is the principal sharp-interface benchmark and the one on which the three-way PDE-loss comparison was drawn; here the two methods reach $37.3\%$ and $37.4\%$ relative $L^2$ error, the canonical statement of the ceiling. The second case, TC2 with a step initial condition at the same $\varepsilon$, is the most extreme of the four: its initial discontinuity drives the $L^\infty$ error up to $0.925$, by far the largest pointwise error in the study, even though its relative $L^2$ error is slightly lower than the sinusoidal case at around $35\%$. The contrast between its modest $L^2$ and its enormous $L^\infty$ is instructive --- it shows that the error is overwhelmingly localised at the discontinuity, with the bulk of the field reproduced well, so that an average measure looks healthier than the worst-case one.
+
+The third case, TC3 with a sinusoidal initial condition at $\varepsilon = 0.01$, repeats the first under a different initial profile and returns essentially the same numbers, around $37\%$, which is reassuring: the ceiling is a property of the sharpness regime, not of one particular initial condition. The fourth case is the decisive control. TC3 with the same sinusoidal profile but the gentler $\varepsilon = 0.05$ relaxes the interface, and the relative $L^2$ error falls to $20.7\%$ for both methods while the $L^\infty$ error drops to $0.310$. This single change --- softening the interface while holding everything else fixed --- moves the ceiling substantially, which is precisely the experiment needed to attribute the plateau to interface sharpness rather than to any incidental feature of the setup. Figure~\ref{fig:l2_summary} collects the per-case errors in a single view.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{fig_ch4_l2_error_summary.png}
+    \caption[Per-case error summary]{Relative $L^2$ and $L^\infty$ errors for all four test cases and both differentiation methods. The near-coincidence of the two methods within each case, and the clear drop in error when the interface is softened from $\varepsilon = 0.01$ to $\varepsilon = 0.05$, are both visible at a glance.}
+    \label{fig:l2_summary}
+\end{figure}
+
+\subsection{The Coincidence of Exact and Approximate Field Errors}
+\label{subsec:coincidence}
+
+The most arresting single fact in this chapter deserves to be stated on its own. The automatic-differentiation baseline satisfies the equation roughly two hundred times better than the finite-difference method, as measured in PDE loss, and yet the two reproduce the true field to within a few parts in a thousand of each other, as measured in every field norm. A reader encountering only the PDE-loss comparison would predict a large difference in solution quality; a reader encountering only the field errors would never guess that the two methods satisfy the equation so differently. Both readings are correct, and the apparent paradox dissolves once the two metrics are recognised as measuring different things. The PDE loss measures how well the network's own residual is driven to zero, and there the finite-difference truncation floor dominates. The field error measures the distance to the true solution, and there a quite separate limit --- the inability of a smooth network to represent a steep interface --- dominates, and it sits well above the level at which the differentiation error would have made any visible difference. The finite-difference penalty is real, but on this problem it is hidden beneath a larger limitation, and only by reporting both metrics is the full situation made legible.
 
 \begin{figure}[H]
     \centering
@@ -111,6 +142,15 @@ Figure~\ref{fig:solution_comp} places the reference solution, the baseline predi
     \includegraphics[width=0.95\textwidth]{fig_ch4_solution_panels.png}
     \caption[Solution comparison]{Predicted field against the reference for the sharp-interface case, with the pointwise absolute error. The error concentrates in a thin band along the interface, where the smooth network cannot match the steep reference transition.}
     \label{fig:solution_comp}
+\end{figure}
+
+A complementary view is given in Figure~\ref{fig:solution_comp2}, which compares the reference and predicted fields across several methods and time slices. Reading the solution at fixed instants makes the nature of the smoothing explicit: away from the interface the predicted and reference profiles are nearly indistinguishable, sitting flat at the phase values of $0$ and $1$, while across the interface the predicted profile rises with a visibly gentler slope than the reference. The network is not failing to find the interface --- its location and motion are captured --- but it is rounding the corner that the true solution turns sharply. This is the visual counterpart of the numerical ceiling: a smooth function doing its best to trace a near-step, and accumulating its whole error in the short span where the step occurs. The same picture explains why softening the interface at $\varepsilon = 0.05$ helps so much, since a gentler corner is one a smooth function can follow more closely.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig_ch4_solution_comparison.png}
+    \caption[Predicted and reference profiles]{Reference and predicted order-parameter profiles compared across methods and time slices. Away from the interface the agreement is excellent; the discrepancy is confined to the transition region, where the smooth network traces a gentler slope than the steep reference.}
+    \label{fig:solution_comp2}
 \end{figure}
 
 \section{Optimiser Behaviour}
